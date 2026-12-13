@@ -41,6 +41,11 @@ A publication's `native` then reads as Centrifugo's `PublicationContext`
 instead of `unknown`. Everything runs the same without it; only the types
 change. `useCentrifuge` is typed either way.
 
+The augmented module has to resolve from your own source. Package managers that
+keep transitive dependencies out of reach, such as pnpm, report TS2664 "Invalid
+module name in augmentation" until `@priemskiyyy/simulcast-react` is a direct
+dependency; add it in the range this package uses (`>=0.4.0 <0.5`).
+
 ## useCentrifuge
 
 ```ts
