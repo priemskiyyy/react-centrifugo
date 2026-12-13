@@ -1,0 +1,442 @@
+library:
+  name: react-centrifugo-workspace
+  version: 0.3.0
+  repository: https://github.com/priemskiyyy/react-centrifugo
+  description:
+    React hooks for Centrifugo realtime over the simulcast runtime, published
+    as the single package react-centrifugo.
+  primary_framework: react
+domains:
+  - name: Setting up the client
+    slug: setup
+    description:
+      The provider that owns the only Centrifugo client, its sessions, the
+      registered client type, server rendering and React Native.
+  - name: Connection and credentials
+    slug: connection
+    description:
+      Connection and subscription tokens, refresh, refusals, connection state
+      and native client events.
+  - name: Consuming channels
+    slug: channels
+    description:
+      Publication hooks, shared subscriptions and their cleanup, channel
+      status and native subscription events.
+  - name: Typed events
+    slug: events
+    description: Payload types, event maps with a decoder, and generated per-event hooks.
+  - name: Centrifugo's native API
+    slug: native-api
+    description: Presence, history, recovery gaps, publish and RPC on the native client.
+  - name: Testing
+    slug: testing
+    description: Tests for components that use the hooks.
+skills:
+  - name: centrifuge-provider
+    slug: centrifuge-provider
+    domain: setup
+    description:
+      Use when adding Centrifugo realtime to a React or React Native app with
+      react-centrifugo.
+    packages:
+      - react-centrifugo
+    tasks:
+      - Mount one CentrifugeProvider for the app
+      - Replace or release the session on account changes and sign-out
+      - Register the client type for native Centrifugo types
+      - Render on the server, in Next.js client components and in React Native
+      - Render realtime components in tests and inspect them with the devtools
+    covers:
+      - CentrifugeProvider
+      - CentrifugeConfiguration
+      - CentrifugeRealtimeClient
+      - useCentrifuge
+    failure_modes:
+      - mistake: Creating a Centrifuge client yourself
+        mechanism:
+          A second client opens a second socket the hooks never see, shares no
+          subscriptions with them and is never disconnected by the provider.
+        source: docs/hooks.md#usecentrifuge
+        priority: HIGH
+        status: active
+      - mistake: A provider per page, route or feature
+        mechanism:
+          Each provider builds its own client and socket, channels are shared
+          only under one provider, and navigation reconnects.
+        source: src/context/CentrifugeProvider.tsx
+        priority: HIGH
+        status: active
+      - mistake: An unstable `session.id`
+        mechanism:
+          The client is memoized on `session.id`, so a value that changes every
+          render rebuilds and reconnects the client every render.
+        source: src/context/CentrifugeProvider.tsx
+        priority: HIGH
+        status: active
+      - mistake: Expecting a running client to pick up new configuration
+        mechanism:
+          "`transport`, `options` and `getSubscriptionOptions` are read when the
+          client is built (mount and `session.id` changes); toggling `enabled`
+          reconnects with the captured configuration."
+        source: docs/configuration.md#when-configuration-is-read
+        priority: HIGH
+        status: active
+      - mistake: Reconnecting with a `key` or driving the client directly
+        mechanism:
+          A `key` remounts the subtree and drops state; `client.disconnect()`
+          stops the client without telling the provider, so nothing reconnects
+          until `session.id` changes or `session.enabled` turns back on.
+        source: docs/configuration.md#sessions, docs/hooks.md#usecentrifuge
+        priority: HIGH
+        status: active
+      - mistake: Casting `publication.native` instead of registering
+        mechanism:
+          The `Register` augmentation types every hook; under pnpm it needs
+          `@priemskiyyy/simulcast-react` as a direct dependency or TypeScript
+          reports TS2664.
+        source: docs/hooks.md#native-types
+        priority: MEDIUM
+        status: active
+      - mistake: Using the native client before the session exists
+        mechanism:
+          "`useCentrifuge()` is `null` on the server, in the first hydration
+          render and while the session is disabled."
+        source: docs/server-rendering.md
+        priority: MEDIUM
+        status: active
+  - name: realtime-authentication
+    slug: realtime-authentication
+    domain: connection
+    description:
+      Use when authenticating react-centrifugo connections and channels with
+      tokens.
+    packages:
+      - react-centrifugo
+    tasks:
+      - Supply connection tokens and refresh them
+      - Supply subscription tokens for private channels
+      - Stop retrying when the user is no longer authorized
+      - Sign out and switch accounts through the session
+    covers:
+      - CentrifugeConfiguration.options
+      - CentrifugeConfiguration.getSubscriptionOptions
+    failure_modes:
+      - mistake: Signing whatever channel the client asks for
+        mechanism:
+          A subscription token endpoint that signs the requested channel
+          without checking the user lets any signed-in user read any channel.
+        source: README.md#usage, docs/configuration.md#authentication
+        priority: CRITICAL
+        status: active
+      - mistake: A token captured from a render
+        mechanism:
+          The session keeps the configuration of the render that built the
+          client, so a callback closing over an access token returns the old
+          token after it rotates.
+        source: docs/configuration.md#when-configuration-is-read
+        priority: HIGH
+        status: active
+      - mistake: A static `token` without `getToken`
+        mechanism:
+          Once the token expires the SDK emits a `configuration` error and
+          disconnects as unauthorized.
+        source: centrifuge Options.token
+        priority: HIGH
+        status: active
+      - mistake: A plain error when the user is signed out
+        mechanism:
+          Only `UnauthorizedError` stops the SDK; any other rejection is
+          retried with backoff indefinitely.
+        source: centrifuge UnauthorizedError
+        priority: HIGH
+        status: active
+      - mistake: New credentials passed to a running session
+        mechanism:
+          A running subscription keeps the first callback until `session.id`
+          changes, as a unit test asserts.
+        source: docs/configuration.md#when-configuration-is-read
+        priority: HIGH
+        status: active
+      - mistake: Disconnecting the client on sign-out
+        mechanism: The provider still holds the session and hooks still count as
+          consumers; nothing reconnects until `session.id` changes or
+          `session.enabled` turns back on.
+        source: docs/hooks.md#usecentrifuge
+        priority: MEDIUM
+        status: active
+  - name: subscribe-to-channels
+    slug: subscribe-to-channels
+    domain: channels
+    description:
+      Use when receiving Centrifugo publications in React components with
+      react-centrifugo.
+    packages:
+      - react-centrifugo
+    tasks:
+      - Receive publications in a component
+      - Hold, share and release channel subscriptions
+      - Show channel status and subscription failures
+      - Read native subscription events
+    covers:
+      - useChannel
+      - useChannelDemand
+      - useChannelStatus
+      - useSubscriptionEvent
+    failure_modes:
+      - mistake: Managing a Centrifuge subscription in an effect
+        mechanism: Centrifuge allows one subscription per channel per client, so
+          `newSubscription` throws when a hook holds the channel, and the
+          effect resubscribes on every handler identity change.
+        source: docs/hooks.md#usecentrifuge
+        priority: HIGH
+        status: active
+      - mistake: Calling the hook conditionally
+        mechanism: Breaks the rules of hooks; `enabled` releases the consumer instead.
+        source: docs/configuration.md#per-hook-enabling
+        priority: HIGH
+        status: active
+      - mistake: Expecting `useChannelStatus` to open the channel
+        mechanism: Status observers are passive; the channel stays `detached`.
+        source: docs/hooks.md#usechannelstatus
+        priority: HIGH
+        status: active
+      - mistake: Reading Centrifugo fields from the publication itself
+        mechanism:
+          The 0.3 publication is `{ data, event?, native }`; offset, tags and
+          info moved under `native`.
+        source: CHANGELOG.md
+        priority: HIGH
+        status: active
+      - mistake: Treating `error === null` as healthy
+        mechanism:
+          A server refusal or an `UnauthorizedError` from the token callback
+          ends in `unsubscribed` without an error event.
+        source: src/hooks/useSubscriptionEvent.ts, docs/error-handling.md
+        priority: HIGH
+        status: active
+      - mistake: Memoizing handlers to avoid resubscribing
+        mechanism:
+          Handlers are read through `useEffectEvent`; new callbacks and parsers
+          never recreate the subscription.
+        source: docs/hooks.md, src/hooks/hooks.test.tsx
+        priority: MEDIUM
+        status: active
+      - mistake: A handler that returns a value
+        mechanism:
+          Handlers return `void | Promise<unknown>`, so an expression body
+          returning a number or string fails to compile.
+        source: "@priemskiyyy/simulcast-react PublicationHandler"
+        priority: MEDIUM
+        status: active
+      - mistake: Relying on an error boundary for handler failures
+        mechanism: Handler errors are rethrown in a microtask, outside rendering.
+        source: docs/error-handling.md#where-failures-surface
+        priority: MEDIUM
+        status: active
+  - name: connection-state
+    slug: connection-state
+    domain: connection
+    description:
+      Use when showing or reacting to the Centrifugo connection state with
+      react-centrifugo.
+    packages:
+      - react-centrifugo
+    tasks:
+      - Render connection state
+      - React to native client events
+      - Use the native client across reconnects
+    covers:
+      - useConnectionState
+      - useClientEvent
+      - useCentrifuge
+    failure_modes:
+      - mistake: Rebuilding the state from events
+        mechanism: Listeners attach after the session started and events are not
+          replayed, so the copy misses the first transition.
+        source: docs/hooks.md#useclientevent
+        priority: HIGH
+        status: active
+      - mistake: Reconnecting by hand
+        mechanism:
+          "`disconnected` is reached only when Centrifuge stops for good, so
+          `connect()` there retries a final refusal; toggling the session on a
+          drop replaces the native client and loses recovery positions."
+        source: docs/error-handling.md#reconnects
+        priority: HIGH
+        status: active
+      - mistake: Showing "offline" for `disconnected`
+        mechanism: "`disconnected` is also the server-render, first-hydration,
+          signed-out and disabled value."
+        source: docs/server-rendering.md
+        priority: MEDIUM
+        status: active
+      - mistake: Expecting `useCentrifuge` to change on reconnect
+        mechanism:
+          The same client survives reconnects; it changes only on session
+          creation, replacement or release.
+        source: docs/hooks.md#usecentrifuge
+        priority: MEDIUM
+        status: active
+  - name: typed-events
+    slug: typed-events
+    domain: events
+    description: Use when typing Centrifugo publications with react-centrifugo.
+    packages:
+      - react-centrifugo
+    tasks:
+      - Type publication payloads
+      - Decode several event types on one channel
+      - Generate named event hooks
+    covers:
+      - createChannelEventHooks
+      - useChannel parse
+      - "@priemskiyyy/simulcast-codegen"
+    failure_modes:
+      - mistake: Creating event hooks without a decoder
+        mechanism:
+          The default decoder uses the provider's event name, which Centrifugo
+          publications never carry, so every publication is ignored silently.
+        source: docs/typed-events.md#write-the-decoder
+        priority: HIGH
+        status: active
+      - mistake: Decoding `data` as if it were the publication's payload
+        mechanism: Since 0.3 the decoder receives the whole publication.
+        source: CHANGELOG.md
+        priority: HIGH
+        status: active
+      - mistake: Switching on a type field and casting in `useChannel`
+        mechanism: Repeats the map by hand and loses the channel check.
+        source: docs/typed-events.md
+        priority: HIGH
+        status: active
+      - mistake: Treating the generic as validation
+        mechanism: An explicit type argument validates nothing at runtime.
+        source: docs/getting-started.md#type-the-payload
+        priority: HIGH
+        status: active
+      - mistake: Calling `createChannelEventHooks` inside a component
+        mechanism: Builds a new hook on every render.
+        source: docs/typed-events.md
+        priority: MEDIUM
+        status: active
+      - mistake: Generating without `runtime`, or editing generated files
+        mechanism:
+          Without `runtime` hooks import from `@priemskiyyy/simulcast-react`;
+          `generate` overwrites edited hooks and fails on files without the
+          generated header.
+        source: docs/codegen.md
+        priority: MEDIUM
+        status: active
+  - name: presence-and-history
+    slug: presence-and-history
+    domain: native-api
+    description:
+      Use when calling Centrifugo presence, history, publish or RPC from React
+      with react-centrifugo.
+    packages:
+      - react-centrifugo
+    tasks:
+      - Show who is online in a channel
+      - Load history and fill gaps after reconnects
+      - Publish and call RPC through the native client
+    covers:
+      - useCentrifuge
+      - useSubscriptionEvent
+      - useChannelStatus recovered
+    failure_modes:
+      - mistake: Polling presence on a timer
+        mechanism:
+          Costs a request per client per tick and is stale between ticks;
+          join/leave events keep a snapshot current.
+        source: centrifuge SubscriptionOptions.joinLeave, docs/hooks.md#usesubscriptionevent
+        priority: HIGH
+        status: active
+      - mistake: Calling the API before the client or the subscription exists
+        mechanism:
+          The client is `null` before the session, and a snapshot taken before
+          the subscription misses joins and leaves before events arrive.
+        source: docs/hooks.md#usecentrifuge
+        priority: HIGH
+        status: active
+      - mistake: Fetching history once on mount
+        mechanism: Misses every gap after a reconnect whose recovery failed.
+        source: docs/error-handling.md#recovering-missed-publications
+        priority: HIGH
+        status: active
+      - mistake: Treating `recovered === false` as proof of loss, or `true` as a full history
+        mechanism:
+          "`false` also means a first subscription; `true` only covers the gap
+          since the last subscription."
+        source: docs/hooks.md#usechannelstatus
+        priority: HIGH
+        status: active
+      - mistake: Creating a subscription to call `presence()` or `history()` on it
+        mechanism: "`newSubscription` throws while a hook holds the channel."
+        source: docs/hooks.md#usecentrifuge
+        priority: HIGH
+        status: active
+      - mistake: Expecting join/leave events without `joinLeave`
+        mechanism:
+          Join and leave events need `joinLeave` requested and allowed by the
+          server.
+        source: centrifuge SubscriptionEvents.join
+        priority: MEDIUM
+        status: active
+      - mistake: Deduplicating by payload instead of offset
+        mechanism: Identical payloads are distinct messages; offsets identify them.
+        source: centrifuge PublicationContext.offset
+        priority: MEDIUM
+        status: active
+tensions:
+  - name: Configuration captured per session versus credentials that rotate
+    skills:
+      - centrifuge-provider
+      - realtime-authentication
+    description:
+      The provider reads configuration once per client so props cannot churn
+      the connection, while access tokens change during a session.
+    implication: Code that passes the current token as a prop or closure ships a
+      client that refreshes with a stale token; callbacks must read at call
+      time.
+  - name: Passive status versus demand
+    skills:
+      - subscribe-to-channels
+      - presence-and-history
+      - connection-state
+    description: Status observers and native listeners never open a channel by
+      themselves (except useSubscriptionEvent, which demands it), so status
+      UI needs a consumer.
+    implication: A status-only component stays `detached` unless it adds
+      useChannelDemand, and presence or history loaders must wait for
+      `subscribed`.
+cross_references:
+  - from: realtime-authentication
+    to: subscribe-to-channels
+    reason:
+      A refused subscription token surfaces as an `unsubscribed` channel, which
+      subscribe-to-channels explains how to read.
+  - from: presence-and-history
+    to: subscribe-to-channels
+    reason: History reloads key on `useChannelStatus` state and `recovered`.
+  - from: typed-events
+    to: subscribe-to-channels
+    reason: Event hooks are useChannel underneath, with the same lifecycle.
+  - from: connection-state
+    to: realtime-authentication
+    reason: An unauthorized disconnect is final until the provider starts a new session.
+gaps:
+  - skill: test-realtime-components
+    question: Write the skill for testing components that use the hooks.
+    context:
+      The docs have no testing guide; centrifuge-provider covers rendering
+      under a disabled session. Driving publications needs either the
+      Centrifuge prototype mocks used in this repository's tests or the
+      simulcast mock adapter, which needs a maintainer decision on the
+      recommended path.
+    status: open
+  - skill: presence-and-history
+    question: Check presence, history, publish and RPC examples against a live Centrifugo server.
+    context: The examples type-check against centrifuge 5.7.2 and their runtime
+      claims were read from the SDK source; the browser suite does not cover
+      presence or history.
+    status: open
