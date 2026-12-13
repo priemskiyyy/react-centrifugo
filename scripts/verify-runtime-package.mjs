@@ -52,6 +52,9 @@ assert(
   packed.files.every(
     (file) =>
       file.path.startsWith("dist/") ||
+      /^skills\/[a-z0-9-]+\/(?:SKILL|references\/[a-z0-9-]+)\.md$/u.test(
+        file.path,
+      ) ||
       ["LICENSE", "README.md", "package.json"].includes(file.path),
   ),
 );
