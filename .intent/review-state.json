@@ -154,6 +154,18 @@
       "evidence": [
         "Changed: _artifacts/domain_map.yaml at 1f19218f5765f4fa09a87453dcde7daf30139fd5"
       ]
+    },
+    "source:CONTRIBUTING.md": {
+      "fingerprint": "5798a1d8521974b3caebbeb4c5f8b5b07b20d8f4f6c59ae905c126f1df3bccb0",
+      "snapshot": {
+        "CONTRIBUTING.md": "d8bb8ef688db5b2f3976a1dfebe32999e7df76e27eec2cf6db6966a4626256da"
+      },
+      "head": "1c414bc801cf6d9344bf9887ab3249195b377322",
+      "outcome": "no-change",
+      "reason": "Contributor guide and check script only; no skill teaches them",
+      "evidence": [
+        "Changed: CONTRIBUTING.md at 1c414bc801cf6d9344bf9887ab3249195b377322"
+      ]
     }
   }
 }

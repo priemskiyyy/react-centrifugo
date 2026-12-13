@@ -27,6 +27,10 @@ Docker is required. Run `pnpm exec playwright install chromium firefox webkit` o
 
 The fixture uses temporary signing keys and a server API bound to loopback. It is test infrastructure, not an authentication example for production.
 
+## Skills
+
+Each package's `skills/` folder ships in its npm package and teaches coding agents to use it, through [TanStack Intent](https://tanstack.com/intent). `pnpm check` validates the skills and type-checks their examples against the sources. A change to an API or behavior a skill describes updates that skill in the same commit. Record the outcome with `pnpm exec intent maintainer review --updated "<what changed>"`, or `--unchanged "<why>"` when no skill needed a change, so `pnpm exec intent maintainer check` passes.
+
 ## Changes and releases
 
 Keep commits focused on one behavior or concern. Include relevant checks in the pull request description. Public API changes need documentation and a changelog entry. Release instructions are in [RELEASING.md](RELEASING.md).
