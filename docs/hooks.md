@@ -189,15 +189,16 @@ type ChannelStatus = {
 Observing a channel's status does not subscribe to it. A channel nobody has
 subscribed to reports `detached`, which is distinct from the SDK's
 `unsubscribed`: `detached` means no consumer has opened a subscription, so there
-is no SDK state to report. If your status stays `detached`, nothing is demanding
-that channel.
+is no SDK state to report. If your status stays `detached` while the session is
+enabled, nothing is demanding that channel.
 
 `error` carries the provider's own error untyped, so narrow it before reading
 fields. [Errors and recovery](error-handling.md) shows the narrowing.
 
-`recovered` reports whether Centrifugo replayed the publications missed since the
-last subscription. It is `false` on a first subscription and whenever recovery
-did not happen, so treat `false` as a gap to refetch rather than proof of loss.
+`recovered` reports whether Centrifugo replayed the publications missed since
+the last subscription. It is `false` on a first subscription that does not start
+from a `since` position and whenever recovery did not happen, so treat `false`
+as a gap to refetch rather than proof of loss.
 
 The optional callback fires on changes after registration; it never replays the
 current value. Read the return value for that.

@@ -12,8 +12,7 @@ type CentrifugeConfiguration = {
 ```
 
 `options` and the result of `getSubscriptionOptions` use Centrifuge's own option
-types. Token and data callbacks are wrapped to read current configuration and
-discard results after cleanup. Other options are passed through.
+types and reach the SDK unchanged, callbacks included.
 
 ## Sessions
 
@@ -44,15 +43,18 @@ Passing a new object literal every render does **not** reconnect. Only
 
 ## When configuration is read
 
-The configuration is read when a session starts. The client keeps the
-`transport`, `options`, and `getSubscriptionOptions` of that render until the
-session is replaced, so passing new ones to a running session changes nothing.
-Change `session.id` to apply them.
+The configuration is read when the provider builds a client: on mount and
+whenever `session.id` changes. The client keeps the `transport`, `options`, and
+`getSubscriptionOptions` of that render until `session.id` changes, so passing
+new ones changes nothing, and re-enabling a disabled session reconnects with the
+same ones. Change `session.id` to apply them.
 
-Within a session, `getSubscriptionOptions` runs once per channel, when the
-subscription is created. The `getToken` it returns runs whenever Centrifugo asks
-for a subscription token, including refreshes. Keep that callback reading from
-somewhere it can stay current, such as a store or a module-level accessor.
+Within a session, `getSubscriptionOptions` runs whenever a subscription is
+created for a channel: when its first consumer mounts, and again if the channel
+was released and is demanded later. The `getToken` it returns runs whenever
+Centrifugo asks for a subscription token, including refreshes. Keep that
+callback reading from somewhere it can stay current, such as a store or a
+module-level accessor.
 
 ## Authentication
 
@@ -75,10 +77,11 @@ Connection credentials go in `options`, per-channel credentials in
 Return an empty object for channels that need no subscription token. Centrifugo
 still applies the connection identity and the server's channel permissions.
 
-When a session ends, its client disconnects and its subscriptions are removed,
-so Centrifugo stops asking it for credentials. A token request your own code has
-already started is not cancelled; its result reaches a disconnected client and
-has no effect.
+When a session ends, its client disconnects and its subscriptions are removed.
+A token request your own code has already started is not cancelled. If a
+subscription token refresh then fails with a plain error, Centrifuge retries it
+even though the subscription is gone, until the callback resolves or throws
+`UnauthorizedError`.
 
 ## Per-hook enabling
 

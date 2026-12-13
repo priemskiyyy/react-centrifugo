@@ -26,9 +26,13 @@ useChannel("rooms:demo", async (message) => {
 });
 ```
 
-**Subscription errors.** A channel that fails to subscribe reports it through
-`useChannelStatus(channel).error`. The runtime passes the provider's error
-through untyped, as `{ error: unknown }`, so narrow it before reading fields:
+**Subscription errors.** A channel whose subscription fails with an error
+Centrifugo retries reports it through `useChannelStatus(channel).error`. A
+refusal Centrifugo will not retry moves the channel to `unsubscribed` without
+setting an error; read its code from
+`useSubscriptionEvent(channel, "unsubscribed", ...)`. The runtime passes the
+provider's error through untyped, as `{ error: unknown }`, so narrow it before
+reading fields:
 
 ```tsx
 const { error } = useChannelStatus(channel);
@@ -40,7 +44,7 @@ const reason =
     : null;
 ```
 
-The error stays set until the channel subscribes successfully.
+The error stays set until the channel subscribes successfully or detaches.
 
 ## Reconnects
 
@@ -72,12 +76,13 @@ useEffect(() => {
 }, [state, recovered]);
 ```
 
-`recovered` is `false` on a first subscription as well as after a failed
-recovery, so it reports the absence of a guarantee rather than proof of loss.
-Refetch when it is `false` and the channel is subscribed.
+`recovered` is `false` on a first subscription that does not start from a
+`since` position as well as after a failed recovery, so it reports the absence
+of a guarantee rather than proof of loss. Refetch when it is `false` and the
+channel is subscribed.
 
-The SDK's own context carries more detail, including whether a resubscribe was
-even attempting recovery:
+The SDK's own context carries more detail, including whether the subscribe
+request attempted recovery at all:
 
 ```tsx
 useSubscriptionEvent(
@@ -97,18 +102,18 @@ useSubscriptionEvent(
 );
 ```
 
-`wasRecovering` tells you this was a resubscribe rather than a first
-subscription; `recovered` tells you whether the gap was filled. **When recovery
-fails, refetch from your API.** The missed publications are gone.
+`wasRecovering` tells you whether recovery was attempted; `recovered` tells you
+whether the gap was filled. **When recovery fails, refetch from your API.**
+Centrifugo could not replay everything you missed.
 
 ## Codegen failures
 
 `@priemskiyyy/simulcast-codegen` separates problems with your project from bugs
 in the tool:
 
-- A **`CodegenFailure`** prints one line and exits 1. That covers an unreadable
-  configuration, an event map that cannot be enumerated, and files that cannot
-  be written.
+- A **`CodegenFailure`** prints its message without a stack and exits 1. That
+  covers an unreadable configuration, an event map that cannot be enumerated,
+  and files that cannot be written.
 - Anything else prints a full stack, because it is a bug worth reporting.
 
 The same split is available programmatically; `CodegenFailure` is exported. See
