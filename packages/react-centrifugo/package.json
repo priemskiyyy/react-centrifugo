@@ -20,7 +20,13 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/centrifuge-provider",
+    "skills/realtime-authentication",
+    "skills/subscribe-to-channels",
+    "skills/connection-state",
+    "skills/typed-events",
+    "skills/presence-and-history"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -54,7 +60,8 @@
     "subscriptions",
     "typed-events",
     "typescript",
-    "ssr"
+    "ssr",
+    "tanstack-intent"
   ],
   "dependencies": {
     "@priemskiyyy/simulcast": ">=0.4.0 <0.5",
