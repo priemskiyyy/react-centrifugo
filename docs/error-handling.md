@@ -58,12 +58,11 @@ This library never stores publications and guarantees no delivery.
 ## Recovering missed publications
 
 Centrifugo can replay publications you missed while disconnected. Whether it
-managed to is reported on the channel status:
+managed to is reported on the channel status, and its callback runs on every
+change:
 
 ```tsx
-const { recovered, state } = useChannelStatus("rooms:demo");
-
-useEffect(() => {
+useChannelStatus("rooms:demo", ({ recovered, state }) => {
   if (state !== "subscribed") {
     return;
   }
@@ -73,13 +72,17 @@ useEffect(() => {
   }
 
   refetchRoom();
-}, [state, recovered]);
+});
 ```
 
 `recovered` is `false` on a first subscription that does not start from a
 `since` position as well as after a failed recovery, so it reports the absence
 of a guarantee rather than proof of loss. Refetch when it is `false` and the
 channel is subscribed.
+
+React to the change in the callback rather than in an effect that watches
+`state` and `recovered`. The effect acts a render later, runs again on every
+mount while `recovered` is still `false`, and runs once per mounted component.
 
 The SDK's own context carries more detail, including whether the subscribe
 request attempted recovery at all:
