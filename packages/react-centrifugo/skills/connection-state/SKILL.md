@@ -237,7 +237,11 @@ export const ConnectionBanner = () => {
     setState(newState);
   });
 
-  return state === "connected" ? null : <p>Offline</p>;
+  if (state !== "connecting") {
+    return null;
+  }
+
+  return <p role="status">Reconnecting…</p>;
 };
 ```
 
@@ -249,7 +253,11 @@ import { useConnectionState } from "react-centrifugo";
 export const ConnectionBanner = () => {
   const state = useConnectionState();
 
-  return state === "connected" ? null : <p>Offline</p>;
+  if (state !== "connecting") {
+    return null;
+  }
+
+  return <p role="status">Reconnecting…</p>;
 };
 ```
 

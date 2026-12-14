@@ -68,6 +68,8 @@ skills:
     domain: channels
     package: packages/react-centrifugo
     path: skills/subscribe-to-channels/SKILL.md
+    references:
+      - references/subscription-events.md
     description: >
       Use when receiving Centrifugo publications in React or React Native
       components with react-centrifugo: listening to a channel, subscribing only

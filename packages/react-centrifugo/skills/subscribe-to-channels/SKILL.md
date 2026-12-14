@@ -40,7 +40,7 @@ Read centrifuge-provider first: these hooks need a `CentrifugeProvider` above th
 - Receive publications with `useChannel(channel, handler)`, and never create subscriptions on the client. See Setup.
 - Subscribe conditionally with `{ enabled }`, never with a conditional hook call. See "Subscribe only while a condition holds".
 - Read Centrifugo's fields from `publication.native`. See "Read Centrifugo's context from the second argument".
-- Render channel status with `useChannelStatus(channel)` next to a consumer, and react to its changes with the callback form. See "Show whether a channel is live".
+- Render channel status with `useChannelStatus(channel)` next to a consumer, with one branch per state, and react to its changes with the callback form. See "Show whether a channel is live".
 - Catch and report failures inside the handler. See "Handle failures inside the handler".
 
 ## Setup
@@ -152,11 +152,23 @@ Use `useChannelStatus` to render a channel's state, together with something that
 ```tsx
 import { useChannelDemand, useChannelStatus } from "react-centrifugo";
 
+const assertNever = (value: never): never => {
+  throw new Error(`Unhandled: ${JSON.stringify(value)}`);
+};
+
 type LiveBadgeProps = { channel: string };
 
 export const LiveBadge = ({ channel }: LiveBadgeProps) => {
   useChannelDemand(channel);
   const { state, error } = useChannelStatus(channel);
+
+  if (state === "detached") {
+    return null;
+  }
+
+  if (state === "subscribing") {
+    return <span>{error === null ? "Connecting" : "Retrying"}</span>;
+  }
 
   if (state === "subscribed") {
     return <span>Live</span>;
@@ -166,7 +178,7 @@ export const LiveBadge = ({ channel }: LiveBadgeProps) => {
     return <span>Unavailable</span>;
   }
 
-  return <span>{error === null ? "Connecting" : "Retrying"}</span>;
+  return assertNever(state);
 };
 ```
 
@@ -177,54 +189,14 @@ export const LiveBadge = ({ channel }: LiveBadgeProps) => {
 | `subscribed`   | Publications arrive. `recovered` says whether missed ones were replayed (presence-and-history).                                             |
 | `unsubscribed` | The SDK stopped and will not resubscribe, for example after the server refused the channel or its token callback threw `UnauthorizedError`. |
 
-- `useChannelStatus` is passive: it never subscribes, so on its own it stays `detached`. Pair it with `useChannel`, or with `useChannelDemand(channel)` in a component that consumes nothing.
+- `useChannelStatus` is passive: it never subscribes, so on its own it stays `detached`. Pair it with `useChannel`, or with `useChannelDemand(channel)` in a component that consumes nothing. With the channel demanded, `detached` means no session is active, the server render included, so the badge renders nothing for it.
 - `useChannelStatus(channel, onChange)` also calls `onChange` with each later status, never with the current one. It sees the current render's props, may be async, and a throw or rejection is rethrown in a microtask.
 - `error` holds the last subscription error event as `{ error: unknown }`. It wraps Centrifugo's `SubscriptionErrorContext`, and stays until the channel subscribes successfully or detaches.
 - Centrifugo emits `error` events only for failures it retries. A refusal by the server, or `UnauthorizedError` from the token callback, moves the channel to `unsubscribed` without one. The refused subscription is kept until every consumer releases it or the session changes, so remounting one of several consumers does not retry it.
 
 ### Show why the server refused a channel
 
-Use `useSubscriptionEvent` for a native event's context, such as an unsubscribe code and reason.
-
-```tsx
-import type { UnsubscribedContext } from "centrifuge";
-import { useState } from "react";
-import { useSubscriptionEvent } from "react-centrifugo";
-
-type ChannelRefusalProps = { channel: string };
-
-export const ChannelRefusal = ({ channel }: ChannelRefusalProps) => {
-  const [refusal, setRefusal] = useState<UnsubscribedContext | null>(null);
-
-  useSubscriptionEvent(channel, "unsubscribed", setRefusal);
-  useSubscriptionEvent(channel, "subscribed", () => {
-    setRefusal(null);
-  });
-
-  if (refusal === null) {
-    return null;
-  }
-
-  return (
-    <p role="alert">
-      {refusal.reason} ({refusal.code})
-    </p>
-  );
-};
-```
-
-- It takes a channel, an event name, a handler and an optional `{ enabled }`, and forwards Centrifugo's own context.
-- The events are:
-  - `state`
-  - `subscribing`
-  - `subscribed`
-  - `unsubscribed`
-  - `publication`
-  - `join`
-  - `leave`
-  - `error`
-- It demands the channel itself, so it opens the subscription like `useChannel`.
-- Events are not replayed. A listener mounted after the subscription settled sees only later transitions, so read the current state from `useChannelStatus`.
+Use `useSubscriptionEvent(channel, "unsubscribed", handler)` for the code and reason of a refusal, which the status does not carry. Read [subscription events](references/subscription-events.md) when the UI must show why the server refused a channel, or must handle another native subscription event.
 
 ### Handle failures inside the handler
 
@@ -465,8 +437,9 @@ type ChannelHealthProps = { channel: string };
 export const ChannelHealth = ({ channel }: ChannelHealthProps) => {
   useChannelDemand(channel);
   const { state } = useChannelStatus(channel);
+  const isHealthy = state === "subscribed";
 
-  return <span>{state === "subscribed" ? "Healthy" : "Not receiving"}</span>;
+  return <span>{isHealthy ? "Healthy" : "Not receiving"}</span>;
 };
 ```
 
