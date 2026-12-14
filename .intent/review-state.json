@@ -157,9 +157,7 @@
       "head": "68386927c1d515b7b3d980d097dcd1c683f0929d",
       "outcome": "no-change",
       "reason": "The skill tree did not change; only example imports and fence markers",
-      "evidence": [
-        "_artifacts unchanged"
-      ]
+      "evidence": ["_artifacts unchanged"]
     },
     "source:CONTRIBUTING.md": {
       "fingerprint": "5798a1d8521974b3caebbeb4c5f8b5b07b20d8f4f6c59ae905c126f1df3bccb0",
@@ -181,9 +179,7 @@
       "head": "68386927c1d515b7b3d980d097dcd1c683f0929d",
       "outcome": "no-change",
       "reason": "Marked an unclosed provider fragment no-check for verify-snippets",
-      "evidence": [
-        "git diff packages/react-centrifugo/README.md"
-      ]
+      "evidence": ["git diff packages/react-centrifugo/README.md"]
     },
     "source:scripts/snippets.ambient.d.ts": {
       "fingerprint": "02e1e853a5698a023e5b19c9558bc12ec3c0dfab185a505252db0b009dcae7e7",
@@ -193,9 +189,7 @@
       "head": "68386927c1d515b7b3d980d097dcd1c683f0929d",
       "outcome": "no-change",
       "reason": "Build tooling: the snippet verifier and the application declarations it compiles against",
-      "evidence": [
-        "pnpm verify:snippets runs in pnpm check after lint:skills"
-      ]
+      "evidence": ["pnpm verify:snippets runs in pnpm check after lint:skills"]
     },
     "source:scripts/snippets.modules.d.ts": {
       "fingerprint": "3e0e2e6ffb91a45c319e60ff479bd26cb217fdc89ac0c727bbaab28f77fa0216",
@@ -205,9 +199,7 @@
       "head": "68386927c1d515b7b3d980d097dcd1c683f0929d",
       "outcome": "no-change",
       "reason": "Build tooling: the snippet verifier and the application declarations it compiles against",
-      "evidence": [
-        "pnpm verify:snippets runs in pnpm check after lint:skills"
-      ]
+      "evidence": ["pnpm verify:snippets runs in pnpm check after lint:skills"]
     },
     "source:scripts/verify-snippets.mjs": {
       "fingerprint": "f660edb9de8bd2b0a67c1aeda2c9a1f3e4dcfc8be9d3be9b5fb6c1eaa119103b",
@@ -217,9 +209,7 @@
       "head": "68386927c1d515b7b3d980d097dcd1c683f0929d",
       "outcome": "no-change",
       "reason": "Build tooling: the snippet verifier and the application declarations it compiles against",
-      "evidence": [
-        "pnpm verify:snippets runs in pnpm check after lint:skills"
-      ]
+      "evidence": ["pnpm verify:snippets runs in pnpm check after lint:skills"]
     },
     "source:.github/workflows/docs.test.yml": {
       "fingerprint": "928b6e8e9e678767bdffab8c807ac261d226bbf0ad2b044515bd320295cb49ba",
