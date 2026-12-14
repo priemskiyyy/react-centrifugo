@@ -17,6 +17,8 @@ Because event callbacks run outside React rendering, **error boundaries do not
 catch them**. If a handler can fail in a way you care about, handle it there:
 
 ```tsx
+import { useChannel } from "react-centrifugo";
+
 useChannel("rooms:demo", async (message) => {
   try {
     await save(message);
@@ -35,6 +37,8 @@ provider's error through untyped, as `{ error: unknown }`, so narrow it before
 reading fields:
 
 ```tsx
+import { useChannelStatus } from "react-centrifugo";
+
 const { error } = useChannelStatus(channel);
 const reason =
   typeof error?.error === "object" &&
@@ -62,6 +66,8 @@ managed to is reported on the channel status, and its callback runs on every
 change:
 
 ```tsx
+import { useChannelStatus } from "react-centrifugo";
+
 useChannelStatus("rooms:demo", ({ recovered, state }) => {
   if (state !== "subscribed") {
     return;
@@ -88,6 +94,8 @@ The SDK's own context carries more detail, including whether the subscribe
 request attempted recovery at all:
 
 ```tsx
+import { useSubscriptionEvent } from "react-centrifugo";
+
 useSubscriptionEvent(
   "rooms:demo",
   "subscribed",

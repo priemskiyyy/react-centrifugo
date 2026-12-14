@@ -3,6 +3,8 @@
 The provider takes one `configuration` object:
 
 ```ts
+import type { Centrifuge, SubscriptionOptions } from "centrifuge";
+
 type CentrifugeConfiguration = {
   session: { id: string; enabled?: boolean };
   transport: ConstructorParameters<typeof Centrifuge>[0];
@@ -25,7 +27,7 @@ this is a prop rather than a React `key`.
 
 Most applications key it on whatever invalidates the connection:
 
-```tsx
+```tsx no-check
 <CentrifugeProvider
   configuration={{
     session: { id: accountId, enabled: isAuthenticated },
@@ -61,7 +63,7 @@ module-level accessor.
 Connection credentials go in `options`, per-channel credentials in
 `getSubscriptionOptions`:
 
-```tsx
+```tsx no-check
 <CentrifugeProvider
   configuration={{
     session: { id: accountId, enabled: isAuthenticated },
@@ -89,6 +91,8 @@ even though the subscription is gone, until the callback resolves or throws
 `enabled` flag, which affects only that consumer:
 
 ```tsx
+import { useChannel } from "react-centrifugo";
+
 useChannel("rooms:demo", onMessage, { enabled: isRoomOpen });
 ```
 

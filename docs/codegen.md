@@ -13,6 +13,8 @@ export type Events = {
 
 ```tsx
 // and call this everywhere
+import { useMessageCreated } from "src/hooks/generated";
+
 useMessageCreated("rooms:demo", (message) => console.log(message.text));
 ```
 

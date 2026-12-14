@@ -83,7 +83,7 @@ behind their completion.
 
 ## Sessions and authentication
 
-```tsx
+```tsx no-check
 <CentrifugeProvider
   configuration={{
     session: { id: accountId, enabled: isAuthenticated },

@@ -36,7 +36,7 @@ recognise and that publication is ignored.
 ```ts
 // src/realtime/useChannelEvent.ts
 import { createChannelEventHooks } from "react-centrifugo";
-import type { Events } from "./Events";
+import type { Events } from "src/realtime/Events";
 
 export const { useChannelEvent } = createChannelEventHooks<Events>({
   decode: ({ data }) => {
@@ -64,6 +64,8 @@ to validate matching payloads.
 ## Use it
 
 ```tsx
+import { useChannelEvent } from "src/realtime/useChannelEvent";
+
 useChannelEvent("rooms:demo", "message.created", (message) => {
   console.log(message.text);
 });
@@ -88,6 +90,9 @@ Everything above works on its own. The map also holds enough information to
 write the hooks for you:
 
 ```tsx
+import { useMessageCreated } from "src/hooks/generated";
+import { useChannelEvent } from "src/realtime/useChannelEvent";
+
 // instead of
 useChannelEvent("rooms:demo", "message.created", onMessage);
 

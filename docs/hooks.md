@@ -48,7 +48,7 @@ dependency; add it in the range this package uses (`>=0.4.0 <0.5`).
 
 ## useCentrifuge
 
-```ts
+```ts no-check
 useCentrifuge(): Centrifuge | null
 ```
 
@@ -57,6 +57,8 @@ or released, and reads `null` before session setup, during server rendering, and
 while the session is disabled.
 
 ```tsx
+import { useCentrifuge } from "react-centrifugo";
+
 const client = useCentrifuge();
 const send = async (text: string) => {
   if (client === null) {
@@ -78,7 +80,7 @@ conflicts with mounted hooks.
 
 ## useSubscriptionEvent
 
-```ts
+```ts no-check
 useSubscriptionEvent<TEvent extends keyof SubscriptionEvents>(
   channel: string,
   event: TEvent,
@@ -99,6 +101,7 @@ Name the context type by importing it from `centrifuge`:
 
 ```tsx
 import type { SubscribedContext } from "centrifuge";
+import { useSubscriptionEvent } from "react-centrifugo";
 
 const handleSubscribed = (context: SubscribedContext) => {
   console.log(context.wasRecovering, context.recovered);
@@ -111,7 +114,7 @@ simpler. Use this hook for the SDK's own context.
 
 ## useClientEvent
 
-```ts
+```ts no-check
 useClientEvent<TEvent extends keyof ClientEvents>(
   event: TEvent,
   onEvent: (context: Parameters<ClientEvents[TEvent]>[0]) => void | Promise<unknown>,
@@ -129,7 +132,7 @@ for the current value rather than reconstructing it from events.
 
 ## useChannel
 
-```ts
+```ts no-check
 useChannel<TData = unknown>(
   channel: string,
   onEvent: PublicationHandler<TData>,
@@ -140,6 +143,8 @@ useChannel<TData = unknown>(
 Subscribes to a channel and receives its publications.
 
 ```tsx
+import { useChannel } from "react-centrifugo";
+
 useChannel("rooms:demo", (message, publication) => {
   console.log(message, publication.native.offset);
 });
@@ -148,6 +153,8 @@ useChannel("rooms:demo", (message, publication) => {
 The handler's second argument is the runtime publication:
 
 ```ts
+import type { PublicationContext } from "centrifuge";
+
 type Publication = {
   data: unknown;
   event?: string;
@@ -165,7 +172,7 @@ at runtime. Supplying both requires them to agree.
 
 ## useChannelDemand
 
-```ts
+```ts no-check
 useChannelDemand(channel: string, options?: { enabled?: boolean }): void
 ```
 
@@ -176,7 +183,7 @@ extra.
 
 ## useChannelStatus
 
-```ts
+```ts no-check
 useChannelStatus(
   channel: string,
   onChange?: (status: ChannelStatus) => void | Promise<unknown>,
@@ -210,7 +217,7 @@ current value. Read the return value for that.
 
 ## useConnectionState
 
-```ts
+```ts no-check
 useConnectionState(
   onChange?: (state: ConnectionState) => void | Promise<unknown>,
 ): "disconnected" | "connecting" | "connected"

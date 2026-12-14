@@ -64,6 +64,8 @@ to give the callback a more specific type.
 Declare the expected payload type without runtime validation:
 
 ```tsx
+import { useChannel } from "react-centrifugo";
+
 type Message = { text: string };
 useChannel<Message>("rooms:demo", (message) => console.log(message.text));
 ```
@@ -71,6 +73,8 @@ useChannel<Message>("rooms:demo", (message) => console.log(message.text));
 Or parse, and get both a runtime check and an inferred type:
 
 ```tsx
+import { useChannel } from "react-centrifugo";
+
 useChannel("rooms:demo", (message) => console.log(message.text), {
   parse: messageSchema.parse,
 });
@@ -85,6 +89,8 @@ in a map and every event gets its own typed hook, and optionally its own
 generated one:
 
 ```tsx
+import { useMessageCreated } from "src/hooks/generated";
+
 useMessageCreated("rooms:demo", (message) => console.log(message.text));
 ```
 
