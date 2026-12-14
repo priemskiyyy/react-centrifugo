@@ -40,6 +40,19 @@ Read centrifuge-provider first: this skill assumes one provider at the root. rea
 // src/realtime/tokens.ts
 import { UnauthorizedError } from "centrifuge";
 
+export const parseToken = (body: unknown) => {
+  if (
+    typeof body !== "object" ||
+    body === null ||
+    !("token" in body) ||
+    typeof body.token !== "string"
+  ) {
+    throw new Error("The token endpoint returned no token");
+  }
+
+  return body.token;
+};
+
 const requestToken = async (path: string, body: Record<string, string>) => {
   const response = await fetch(path, {
     method: "POST",
@@ -56,9 +69,7 @@ const requestToken = async (path: string, body: Record<string, string>) => {
     throw new Error(`${path} failed with ${response.status}`);
   }
 
-  const { token } = (await response.json()) as { token: string };
-
-  return token;
+  return parseToken(await response.json());
 };
 
 export const getConnectionToken = () =>
@@ -74,13 +85,12 @@ import type { ReactNode } from "react";
 import { CentrifugeProvider } from "react-centrifugo";
 import { getConnectionToken, getSubscriptionToken } from "src/realtime/tokens";
 
-export const RealtimeRoot = ({
-  accountId,
-  children,
-}: {
+type RealtimeRootProps = {
   accountId: string | null;
   children: ReactNode;
-}) => (
+};
+
+export const RealtimeRoot = ({ accountId, children }: RealtimeRootProps) => (
   <CentrifugeProvider
     configuration={{
       session: { id: accountId ?? "signed-out", enabled: accountId !== null },
@@ -106,8 +116,8 @@ Connection credentials go in `options`, per-channel credentials in `getSubscript
 | Callback                          | Read by react-centrifugo                                                                  | Called by Centrifuge                                                                                              |
 | --------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `options.getToken`                | when the client is built: on mount and on each `session.id` change                        | when a connection token is missing or expired, including the refresh the server schedules; not on every reconnect |
-| `getSubscriptionOptions(channel)` | captured with the client; runs each time a native subscription is created for the channel | —                                                                                                                 |
-| the `getToken` it returns         | —                                                                                         | when that subscription needs a token, including refreshes                                                         |
+| `getSubscriptionOptions(channel)` | captured with the client; runs each time a native subscription is created for the channel | never                                                                                                             |
+| the `getToken` it returns         | never                                                                                     | when that subscription needs a token, including refreshes                                                         |
 
 A native subscription is created when the first consumer of a channel mounts, again after the last consumer left and a new one arrives, and for every channel with consumers when a new session starts.
 
@@ -130,6 +140,7 @@ export const readAccessToken = () => accessToken;
 // src/realtime/connectionToken.ts
 import { UnauthorizedError } from "centrifuge";
 import { readAccessToken } from "src/auth/session";
+import { parseToken } from "src/realtime/tokens";
 
 export const getConnectionToken = async () => {
   const accessToken = readAccessToken();
@@ -147,9 +158,7 @@ export const getConnectionToken = async () => {
     throw new Error(`Token request failed with ${response.status}`);
   }
 
-  const { token } = (await response.json()) as { token: string };
-
-  return token;
+  return parseToken(await response.json());
 };
 ```
 
@@ -174,15 +183,20 @@ import { disconnectedCodes } from "centrifuge";
 import { useState } from "react";
 import { useClientEvent } from "react-centrifugo";
 
+type SessionExpiredNoticeProps = {
+  onSignIn: () => void;
+};
+
 export const SessionExpiredNotice = ({
   onSignIn,
-}: {
-  onSignIn: () => void;
-}) => {
+}: SessionExpiredNoticeProps) => {
   const [expired, setExpired] = useState(false);
 
   useClientEvent("disconnected", ({ code }) => {
     setExpired(code === disconnectedCodes.unauthorized);
+  });
+  useClientEvent("connected", () => {
+    setExpired(false);
   });
 
   if (!expired) {
@@ -211,15 +225,17 @@ Wrong:
 import type { ReactNode } from "react";
 import { CentrifugeProvider } from "react-centrifugo";
 
+type RealtimeRootProps = {
+  accountId: string;
+  accessToken: string;
+  children: ReactNode;
+};
+
 export const RealtimeRoot = ({
   accountId,
   accessToken,
   children,
-}: {
-  accountId: string;
-  accessToken: string;
-  children: ReactNode;
-}) => (
+}: RealtimeRootProps) => (
   <CentrifugeProvider
     configuration={{
       session: { id: accountId },

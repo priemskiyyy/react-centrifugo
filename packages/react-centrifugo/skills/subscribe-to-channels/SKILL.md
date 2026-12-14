@@ -45,7 +45,9 @@ import { useChannel } from "react-centrifugo";
 
 type Message = { id: string; text: string };
 
-export const RoomFeed = ({ roomId }: { roomId: string }) => {
+type RoomFeedProps = { roomId: string };
+
+export const RoomFeed = ({ roomId }: RoomFeedProps) => {
   const [messages, setMessages] = useState<Message[]>([]);
 
   useChannel<Message>(`rooms:${roomId}`, (message) => {
@@ -79,15 +81,17 @@ Render it as `<RoomFeed key={roomId} roomId={roomId} />`: a new channel moves th
 ```tsx
 import { useChannel } from "react-centrifugo";
 
+type TypingIndicatorProps = {
+  roomId: string;
+  isOpen: boolean;
+  onTyping: (userId: string) => void;
+};
+
 export const TypingIndicator = ({
   roomId,
   isOpen,
   onTyping,
-}: {
-  roomId: string;
-  isOpen: boolean;
-  onTyping: (userId: string) => void;
-}) => {
+}: TypingIndicatorProps) => {
   useChannel<{ userId: string }>(
     `typing:${roomId}`,
     ({ userId }) => {
@@ -105,11 +109,11 @@ export const TypingIndicator = ({
 ```tsx no-check
 import { useChannel } from "react-centrifugo";
 
-export const OrderUpdates = ({
-  onUpdate,
-}: {
+type OrderUpdatesProps = {
   onUpdate: (offset: number | undefined, author: string | undefined) => void;
-}) => {
+};
+
+export const OrderUpdates = ({ onUpdate }: OrderUpdatesProps) => {
   useChannel("orders:updates", (_data, publication) => {
     onUpdate(publication.native.offset, publication.native.info?.user);
   });
@@ -127,7 +131,9 @@ To validate untrusted payloads, pass `parse`; its return type replaces the gener
 ```tsx
 import { useChannelDemand, useChannelStatus } from "react-centrifugo";
 
-export const LiveBadge = ({ channel }: { channel: string }) => {
+type LiveBadgeProps = { channel: string };
+
+export const LiveBadge = ({ channel }: LiveBadgeProps) => {
   useChannelDemand(channel);
   const { state, error } = useChannelStatus(channel);
 
@@ -157,20 +163,29 @@ export const LiveBadge = ({ channel }: { channel: string }) => {
 ### Read the reason for a refusal or other native events
 
 ```tsx
+import type { UnsubscribedContext } from "centrifuge";
 import { useState } from "react";
 import { useSubscriptionEvent } from "react-centrifugo";
 
-export const ChannelRefusal = ({ channel }: { channel: string }) => {
-  const [reason, setReason] = useState<string | null>(null);
+type ChannelRefusalProps = { channel: string };
 
-  useSubscriptionEvent(channel, "unsubscribed", ({ code, reason }) => {
-    setReason(`${reason} (${code})`);
-  });
+export const ChannelRefusal = ({ channel }: ChannelRefusalProps) => {
+  const [refusal, setRefusal] = useState<UnsubscribedContext | null>(null);
+
+  useSubscriptionEvent(channel, "unsubscribed", setRefusal);
   useSubscriptionEvent(channel, "subscribed", () => {
-    setReason(null);
+    setRefusal(null);
   });
 
-  return reason === null ? null : <p role="alert">{reason}</p>;
+  if (refusal === null) {
+    return null;
+  }
+
+  return (
+    <p role="alert">
+      {refusal.reason} ({refusal.code})
+    </p>
+  );
 };
 ```
 
@@ -181,13 +196,12 @@ export const ChannelRefusal = ({ channel }: { channel: string }) => {
 ```tsx
 import { useChannel } from "react-centrifugo";
 
-export const MessageSaver = ({
-  save,
-  report,
-}: {
+type MessageSaverProps = {
   save: (data: unknown) => Promise<void>;
   report: (error: unknown) => void;
-}) => {
+};
+
+export const MessageSaver = ({ save, report }: MessageSaverProps) => {
   useChannel("rooms:demo", async (message) => {
     try {
       await save(message);
@@ -212,11 +226,11 @@ Wrong:
 import { useEffect } from "react";
 import { useCentrifuge } from "react-centrifugo";
 
-export const RoomFeed = ({
-  onMessage,
-}: {
+type RoomFeedProps = {
   onMessage: (data: unknown) => void;
-}) => {
+};
+
+export const RoomFeed = ({ onMessage }: RoomFeedProps) => {
   const client = useCentrifuge();
 
   useEffect(() => {
@@ -242,11 +256,11 @@ Correct:
 ```tsx
 import { useChannel } from "react-centrifugo";
 
-export const RoomFeed = ({
-  onMessage,
-}: {
+type RoomFeedProps = {
   onMessage: (data: unknown) => void;
-}) => {
+};
+
+export const RoomFeed = ({ onMessage }: RoomFeedProps) => {
   useChannel("rooms:demo", (data) => {
     onMessage(data);
   });

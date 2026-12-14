@@ -50,13 +50,12 @@ React `>=19.2 <20` and `centrifuge` `>=5.7.2 <6` are peer dependencies. The pack
 import type { ReactNode } from "react";
 import { CentrifugeProvider } from "react-centrifugo";
 
-export const RealtimeRoot = ({
-  accountId,
-  children,
-}: {
+type RealtimeRootProps = {
   accountId: string | null;
   children: ReactNode;
-}) => (
+};
+
+export const RealtimeRoot = ({ accountId, children }: RealtimeRootProps) => (
   <CentrifugeProvider
     configuration={{
       session: { id: accountId ?? "signed-out", enabled: accountId !== null },
@@ -105,15 +104,17 @@ Children stay mounted through all of these, so their state survives an account s
 import type { ReactNode } from "react";
 import { CentrifugeProvider } from "react-centrifugo";
 
+type RegionalRealtimeProps = {
+  accountId: string;
+  endpoint: string;
+  children: ReactNode;
+};
+
 export const RegionalRealtime = ({
   accountId,
   endpoint,
   children,
-}: {
-  accountId: string;
-  endpoint: string;
-  children: ReactNode;
-}) => (
+}: RegionalRealtimeProps) => (
   <CentrifugeProvider
     configuration={{
       session: { id: `${accountId}@${endpoint}` },
@@ -132,7 +133,9 @@ A new endpoint, a new account or new static options only reach Centrifugo with a
 ```tsx
 import { useCentrifuge } from "react-centrifugo";
 
-export const SendButton = ({ room }: { room: string }) => {
+type SendButtonProps = { room: string };
+
+export const SendButton = ({ room }: SendButtonProps) => {
   const client = useCentrifuge();
 
   const send = () => {
@@ -164,18 +167,29 @@ import { CentrifugeProvider } from "react-centrifugo";
 
 const getConnectionToken = async () => {
   const response = await fetch("/api/realtime/token", { method: "POST" });
-  const { token } = (await response.json()) as { token: string };
+  const body: unknown = await response.json();
 
-  return token;
+  if (
+    typeof body !== "object" ||
+    body === null ||
+    !("token" in body) ||
+    typeof body.token !== "string"
+  ) {
+    throw new Error("The token endpoint returned no token");
+  }
+
+  return body.token;
+};
+
+type RealtimeBoundaryProps = {
+  accountId: string;
+  children: ReactNode;
 };
 
 export const RealtimeBoundary = ({
   accountId,
   children,
-}: {
-  accountId: string;
-  children: ReactNode;
-}) => (
+}: RealtimeBoundaryProps) => (
   <CentrifugeProvider
     configuration={{
       session: { id: accountId },
@@ -196,7 +210,9 @@ React Native and Expo use the same package; Centrifuge uses the platform `WebSoc
 import type { ReactNode } from "react";
 import { CentrifugeProvider } from "react-centrifugo";
 
-export const OfflineRealtime = ({ children }: { children: ReactNode }) => (
+type OfflineRealtimeProps = { children: ReactNode };
+
+export const OfflineRealtime = ({ children }: OfflineRealtimeProps) => (
   <CentrifugeProvider
     configuration={{
       session: { id: "test", enabled: false },

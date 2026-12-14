@@ -44,13 +44,12 @@ Features the server must enable per channel are requested through subscription o
 import type { ReactNode } from "react";
 import { CentrifugeProvider } from "react-centrifugo";
 
-export const RealtimeRoot = ({
-  accountId,
-  children,
-}: {
+type RealtimeRootProps = {
   accountId: string;
   children: ReactNode;
-}) => (
+};
+
+export const RealtimeRoot = ({ accountId, children }: RealtimeRootProps) => (
   <CentrifugeProvider
     configuration={{
       session: { id: accountId },
@@ -66,51 +65,91 @@ export const RealtimeRoot = ({
 
 `joinLeave` asks for `join` and `leave` events; `recoverable` and `positioned` ask for recovery and positioning. The server has to allow each request, and history, presence and offsets exist only on channels where the server enables them.
 
+Presence snapshots and history are server state, so the examples keep them in TanStack Query (`@tanstack/react-query`) and expect a `QueryClientProvider` above them.
+
 ## Core Patterns
+
+### Read the channel status, or react to its changes
+
+`useChannelStatus` has a read form and a react form:
+
+```tsx
+import { useQueryClient } from "@tanstack/react-query";
+import { useChannelStatus } from "react-centrifugo";
+
+type RoomStateProps = { room: string };
+
+export const RoomState = ({ room }: RoomStateProps) => {
+  const queryClient = useQueryClient();
+  const { state } = useChannelStatus(room, (status) => {
+    if (status.state !== "subscribed") {
+      return;
+    }
+
+    return queryClient.invalidateQueries({ queryKey: ["rooms", room] });
+  });
+
+  return <span>{state}</span>;
+};
+```
+
+`const status = useChannelStatus(room)` reads the status and re-renders on every change. `useChannelStatus(room, onChange)` also calls `onChange` with each later status, never with the current one, and always with the current render's props; the component still re-renders. The callback may be async, and a throw or rejection is rethrown in a microtask without stopping other listeners. React to a change in the callback, and read the return value for what to render now.
 
 ### Show who is online and keep it current
 
-```tsx
-import { useEffect, useState } from "react";
-import type { ClientInfo } from "centrifuge";
+```tsx no-check
+import {
+  queryOptions,
+  skipToken,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import {
   useCentrifuge,
   useChannelStatus,
   useSubscriptionEvent,
 } from "react-centrifugo";
 
-export const OnlineUsers = ({ room }: { room: string }) => {
-  const client = useCentrifuge();
-  const { state } = useChannelStatus(room);
-  const [clients, setClients] = useState<Record<string, ClientInfo>>({});
+type OnlineUsersProps = { room: string };
 
+export const OnlineUsers = ({ room }: OnlineUsersProps) => {
+  const client = useCentrifuge();
+  const queryClient = useQueryClient();
+  const { state } = useChannelStatus(room);
+  const presence = queryOptions({
+    queryKey: ["presence", room],
+    queryFn:
+      client === null || state !== "subscribed"
+        ? skipToken
+        : async () => {
+            const { clients } = await client.presence(room);
+
+            return clients;
+          },
+    staleTime: Infinity,
+    gcTime: 0,
+  });
+  const { data: clients = {} } = useQuery(presence);
+
+  useSubscriptionEvent(room, "subscribed", () =>
+    queryClient.invalidateQueries({ queryKey: presence.queryKey }),
+  );
   useSubscriptionEvent(room, "join", ({ info }) => {
-    setClients((current) => ({ ...current, [info.client]: info }));
+    queryClient.setQueryData(presence.queryKey, (current) =>
+      current === undefined ? current : { ...current, [info.client]: info },
+    );
   });
   useSubscriptionEvent(room, "leave", ({ info }) => {
-    setClients(({ [info.client]: _left, ...rest }) => rest);
+    queryClient.setQueryData(presence.queryKey, (current) => {
+      if (current === undefined) {
+        return current;
+      }
+
+      const { [info.client]: _left, ...rest } = current;
+
+      return rest;
+    });
   });
-
-  useEffect(() => {
-    if (client === null || state !== "subscribed") {
-      return;
-    }
-
-    let current = true;
-
-    client
-      .presence(room)
-      .then((result) => {
-        if (current) {
-          setClients(result.clients);
-        }
-      })
-      .catch(reportError);
-
-    return () => {
-      current = false;
-    };
-  }, [client, room, state]);
 
   const users = new Set(Object.values(clients).map((info) => info.user));
 
@@ -118,15 +157,18 @@ export const OnlineUsers = ({ room }: { room: string }) => {
 };
 ```
 
-`useSubscriptionEvent` demands the channel, so the room is subscribed while this component is mounted, and `useChannelStatus` reports when it is. The snapshot loads on every transition to `subscribed`, which includes resubscribes after a reconnect, and join/leave events keep it current in between. Presence is keyed by connection (`info.client`); one user with two tabs is two entries with the same `info.user`. For counts alone, `client.presenceStats(room)` returns `{ numClients, numUsers }`.
+`useSubscriptionEvent` demands the channel, so the room is subscribed while this component is mounted. The query loads the first snapshot once `useChannelStatus` reads `subscribed`, and each later `subscribed` event invalidates it, so every resubscribe after a reconnect reloads it. Join and leave events patch the cached snapshot in between. `staleTime: Infinity` leaves reloading to those events, and `gcTime: 0` drops the snapshot with the last component that keeps it current. Presence is keyed by connection (`info.client`); one user with two tabs is two entries with the same `info.user`. For counts alone, `client.presenceStats(room)` returns `{ numClients, numUsers }`.
 
 ### Load history, and again when recovery fails
 
 ```tsx no-check
-import { useEffect, useState } from "react";
+import { skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 import { useCentrifuge, useChannel, useChannelStatus } from "react-centrifugo";
 
 type Message = { offset: number; text: string };
+
+type RoomHistoryProps = { room: string };
 
 const toMessage = (offset: number | undefined, data: unknown) =>
   offset === undefined ||
@@ -137,48 +179,51 @@ const toMessage = (offset: number | undefined, data: unknown) =>
     ? []
     : [{ offset, text: data.text }];
 
-const merge = (current: Map<number, Message>, messages: Message[]) =>
-  new Map([
-    ...current,
-    ...messages.map((message) => [message.offset, message] as const),
-  ]);
-
-export const RoomHistory = ({ room }: { room: string }) => {
+export const RoomHistory = ({ room }: RoomHistoryProps) => {
   const client = useCentrifuge();
-  const { state, recovered } = useChannelStatus(room);
-  const [messages, setMessages] = useState(() => new Map<number, Message>());
-
-  useChannel(room, (data, publication) => {
-    setMessages((current) =>
-      merge(current, toMessage(publication.native.offset, data)),
-    );
-  });
-
-  useEffect(() => {
-    if (client === null || state !== "subscribed" || recovered) {
+  const queryClient = useQueryClient();
+  const queryKey = ["history", room];
+  const { state } = useChannelStatus(room, (status) => {
+    if (status.state !== "subscribed") {
       return;
     }
 
-    let current = true;
+    if (status.recovered) {
+      return;
+    }
 
-    client
-      .history(room, { limit: 50, reverse: true })
-      .then(({ publications }) => {
-        if (!current) {
-          return;
-        }
+    return queryClient.invalidateQueries({ queryKey });
+  });
+  const { data: loaded = [] } = useQuery({
+    queryKey,
+    queryFn:
+      client === null || state !== "subscribed"
+        ? skipToken
+        : async () => {
+            const { publications } = await client.history(room, {
+              limit: 50,
+              reverse: true,
+            });
 
-        const loaded = publications.flatMap((publication) =>
-          toMessage(publication.offset, publication.data),
-        );
-        setMessages((existing) => merge(existing, loaded));
-      })
-      .catch(reportError);
+            return publications.flatMap((publication) =>
+              toMessage(publication.offset, publication.data),
+            );
+          },
+    staleTime: Infinity,
+    gcTime: 0,
+  });
+  const [received, setReceived] = useState<Message[]>([]);
 
-    return () => {
-      current = false;
-    };
-  }, [client, room, state, recovered]);
+  useChannel(room, (data, publication) => {
+    setReceived((current) => [
+      ...current,
+      ...toMessage(publication.native.offset, data),
+    ]);
+  });
+
+  const messages = new Map(
+    [...loaded, ...received].map((message) => [message.offset, message]),
+  );
 
   return (
     <ol>
@@ -192,7 +237,7 @@ export const RoomHistory = ({ room }: { room: string }) => {
 };
 ```
 
-`recovered` is `false` on a first subscription (unless the subscription options set `since`) and after a resubscribe that could not replay what was missed, so the effect loads history exactly when the stream may have a gap; after a successful recovery the missed publications arrive through `useChannel` instead. Publications can arrive while history loads, so merge by `offset`, which Centrifugo assigns per channel when history is enabled. When recovery fails and history cannot cover the gap, refetch from your own API.
+`recovered` is `false` on a first subscription (unless the subscription options set `since`) and after a resubscribe that could not replay what was missed, so the status callback reloads history exactly when the stream may have a gap; after a successful recovery the missed publications arrive through `useChannel` instead. The query loads the first page once the room reads `subscribed`, a reload replaces that page, and `received` keeps every publication since mount. Publications can arrive while history loads, so the list merges both by `offset`, which Centrifugo assigns per channel when history is enabled. The callback also runs when a subscription error arrives while subscribed; the reload it starts is harmless, because the merge drops duplicates. When recovery fails and history cannot cover the gap, refetch from your own API.
 
 For the SDK's detail, `useSubscriptionEvent(room, "subscribed", ({ wasRecovering, recovered }) => ...)` tells whether the subscribe request attempted recovery at all, and whether it recovered everything.
 
@@ -201,7 +246,9 @@ For the SDK's detail, `useSubscriptionEvent(room, "subscribed", ({ wasRecovering
 ```tsx
 import { useCentrifuge, useConnectionState } from "react-centrifugo";
 
-export const Composer = ({ room }: { room: string }) => {
+type ComposerProps = { room: string };
+
+export const Composer = ({ room }: ComposerProps) => {
   const client = useCentrifuge();
   const state = useConnectionState();
 
@@ -257,11 +304,71 @@ export const Composer = ({ room }: { room: string }) => {
 
 ### HIGH: Calling the API before the client or the subscription exists
 
-`useCentrifuge()` is `null` before the session starts and on the server, and a presence snapshot taken before the channel is subscribed misses the joins and leaves that happen before its events start arriving. Guard on `client === null` and wait for `useChannelStatus(room).state === "subscribed"`. Source: docs/hooks.md#usecentrifuge.
+`useCentrifuge()` is `null` before the session starts and on the server, and a presence snapshot taken before the channel is subscribed misses the joins and leaves that happen before its events start arriving. Guard on `client === null` and wait for `useChannelStatus(room).state === "subscribed"`, as the queries' `skipToken` does. Source: docs/hooks.md#usecentrifuge.
 
 ### HIGH: Fetching history once on mount
 
-A mount-only effect misses every gap after a reconnect whose recovery failed. Key the load on `state` and `recovered` from `useChannelStatus`. Source: docs/error-handling.md#recovering-missed-publications.
+A mount-only load misses every gap after a reconnect whose recovery failed. Reload from the `useChannelStatus` callback whenever a subscribe ends with `recovered` set to `false`. Source: docs/error-handling.md#recovering-missed-publications.
+
+### HIGH: Watching the hook's value with `useEffect`
+
+Wrong:
+
+```tsx
+import { useQueryClient } from "@tanstack/react-query";
+import { useEffect } from "react";
+import { useChannelStatus } from "react-centrifugo";
+
+type HistoryReloaderProps = { room: string };
+
+export const HistoryReloader = ({ room }: HistoryReloaderProps) => {
+  const queryClient = useQueryClient();
+  const { state, recovered } = useChannelStatus(room);
+
+  useEffect(() => {
+    if (state !== "subscribed") {
+      return;
+    }
+
+    if (recovered) {
+      return;
+    }
+
+    queryClient.invalidateQueries({ queryKey: ["history", room] });
+  }, [queryClient, room, state, recovered]);
+
+  return null;
+};
+```
+
+Correct:
+
+```tsx
+import { useQueryClient } from "@tanstack/react-query";
+import { useChannelStatus } from "react-centrifugo";
+
+type HistoryReloaderProps = { room: string };
+
+export const HistoryReloader = ({ room }: HistoryReloaderProps) => {
+  const queryClient = useQueryClient();
+
+  useChannelStatus(room, ({ state, recovered }) => {
+    if (state !== "subscribed") {
+      return;
+    }
+
+    if (recovered) {
+      return;
+    }
+
+    return queryClient.invalidateQueries({ queryKey: ["history", room] });
+  });
+
+  return null;
+};
+```
+
+The effect acts a render after the change, runs again on every mount while `recovered` is still `false`, and runs once per mounted component; a resubscribe that ends between two renders with the same values never reaches it. The callback runs once per status change. Source: docs/error-handling.md#recovering-missed-publications, docs/hooks.md#usechannelstatus.
 
 ### HIGH: Treating `recovered === false` as proof of loss, or `true` as a full history
 

@@ -93,7 +93,9 @@ import { useState } from "react";
 import type { Message } from "src/realtime/events";
 import { useChannelEvent } from "src/realtime/useChannelEvent";
 
-export const RoomMessages = ({ roomId }: { roomId: string }) => {
+type RoomMessagesProps = { roomId: string };
+
+export const RoomMessages = ({ roomId }: RoomMessagesProps) => {
   const [messages, setMessages] = useState<Message[]>([]);
 
   useChannelEvent(`rooms:${roomId}`, "message.created", (message) => {
@@ -120,26 +122,25 @@ import { useChannelEvent } from "src/realtime/useChannelEvent";
 
 const parseMessage = (data: unknown): Message => {
   if (
-    typeof data === "object" &&
-    data !== null &&
-    "id" in data &&
-    typeof data.id === "string" &&
-    "text" in data &&
-    typeof data.text === "string"
+    typeof data !== "object" ||
+    data === null ||
+    !("id" in data) ||
+    typeof data.id !== "string" ||
+    !("text" in data) ||
+    typeof data.text !== "string"
   ) {
-    return { id: data.id, text: data.text };
+    throw new Error("Invalid message.created payload");
   }
 
-  throw new Error("Invalid message.created payload");
+  return { id: data.id, text: data.text };
 };
 
-export const MessageCounter = ({
-  roomId,
-  onMessage,
-}: {
+type MessageCounterProps = {
   roomId: string;
   onMessage: (message: Message) => void;
-}) => {
+};
+
+export const MessageCounter = ({ roomId, onMessage }: MessageCounterProps) => {
   useChannelEvent(`rooms:${roomId}`, "message.created", onMessage, {
     parse: parseMessage,
   });
@@ -163,11 +164,11 @@ const parseCount = (data: unknown) => {
   return data;
 };
 
-export const VisitorCount = ({
-  onCount,
-}: {
+type VisitorCountProps = {
   onCount: (count: number) => void;
-}) => {
+};
+
+export const VisitorCount = ({ onCount }: VisitorCountProps) => {
   useChannel("visitors", onCount, { parse: parseCount });
 
   return null;
