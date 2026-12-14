@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baseline": "e954488fc004d20f51c7061ad569fbba46ce701c",
+  "baseline": "1506aefe39c65219cacf20c8fa331de8b8c9e4f1",
   "items": {
     "skill:packages/react-centrifugo/skills/centrifuge-provider/SKILL.md": {
       "fingerprint": "0606c6a1675c80ed8f59183b8fdcb83dbbb62a5bbdd36d6a00e76ab6a35581ea",
@@ -18,7 +18,7 @@
         "packages/react-centrifugo/src/types/CentrifugeConfiguration.ts": "847322e76f554150332651a2f4a33a69a951511ac7ac27b552753a419a19b840",
         "packages/react-centrifugo/src/utils/createCentrifugoAdapter.ts": "3ac4117d33e246de940d26a2510390b9e60ffaadc38fc28a90b9feb3cf2934ef"
       },
-      "head": "2c69346daacb813dced021ac81e92dca0bf468ef",
+      "head": "4ea8ef1cffb721ec629dd6a515b56cb04a7bd8e9",
       "outcome": "no-change",
       "reason": "Release 0.3.1: version, changelog and library_version only",
       "evidence": [
@@ -36,7 +36,7 @@
         "packages/react-centrifugo/src/hooks/useClientEvent.ts": "0f2e140dd712ab7104fd81debac1586fdefab72fef8465657817b6099e2117dc",
         "packages/react-centrifugo/src/index.ts": "9d9b104bce8b4aa815cbee4fe7fdc8481112a31c0fc5f19b2f5b9860dbc8ed43"
       },
-      "head": "2c69346daacb813dced021ac81e92dca0bf468ef",
+      "head": "4ea8ef1cffb721ec629dd6a515b56cb04a7bd8e9",
       "outcome": "no-change",
       "reason": "Release 0.3.1: version, changelog and library_version only",
       "evidence": [
@@ -55,7 +55,7 @@
         "packages/react-centrifugo/src/hooks/useSubscriptionEvent.ts": "c0b30958aa0dbe60439a7030e89c71a74173ddb639cc6d6a29b22659edf044a9",
         "packages/react-centrifugo/src/types/CentrifugeConfiguration.ts": "847322e76f554150332651a2f4a33a69a951511ac7ac27b552753a419a19b840"
       },
-      "head": "2c69346daacb813dced021ac81e92dca0bf468ef",
+      "head": "4ea8ef1cffb721ec629dd6a515b56cb04a7bd8e9",
       "outcome": "no-change",
       "reason": "Release 0.3.1: version, changelog and library_version only",
       "evidence": [
@@ -72,7 +72,7 @@
         "packages/react-centrifugo/src/types/CentrifugeConfiguration.ts": "847322e76f554150332651a2f4a33a69a951511ac7ac27b552753a419a19b840",
         "packages/react-centrifugo/src/utils/createCentrifugoAdapter.ts": "3ac4117d33e246de940d26a2510390b9e60ffaadc38fc28a90b9feb3cf2934ef"
       },
-      "head": "2c69346daacb813dced021ac81e92dca0bf468ef",
+      "head": "4ea8ef1cffb721ec629dd6a515b56cb04a7bd8e9",
       "outcome": "no-change",
       "reason": "Release 0.3.1: version, changelog and library_version only",
       "evidence": [
@@ -92,7 +92,7 @@
         "packages/react-centrifugo/src/hooks/useSubscriptionEvent.ts": "c0b30958aa0dbe60439a7030e89c71a74173ddb639cc6d6a29b22659edf044a9",
         "packages/react-centrifugo/src/index.ts": "9d9b104bce8b4aa815cbee4fe7fdc8481112a31c0fc5f19b2f5b9860dbc8ed43"
       },
-      "head": "2c69346daacb813dced021ac81e92dca0bf468ef",
+      "head": "4ea8ef1cffb721ec629dd6a515b56cb04a7bd8e9",
       "outcome": "no-change",
       "reason": "Release 0.3.1: version, changelog and library_version only",
       "evidence": [
@@ -110,7 +110,7 @@
         "packages/react-centrifugo/src/hooks/hooks.test.tsx": "bd0410cb2721e5b4dc8476cdc7014154e141d64a991569a648d403296de9276a",
         "packages/react-centrifugo/src/index.ts": "9d9b104bce8b4aa815cbee4fe7fdc8481112a31c0fc5f19b2f5b9860dbc8ed43"
       },
-      "head": "2c69346daacb813dced021ac81e92dca0bf468ef",
+      "head": "4ea8ef1cffb721ec629dd6a515b56cb04a7bd8e9",
       "outcome": "no-change",
       "reason": "Release 0.3.1: version, changelog and library_version only",
       "evidence": [
@@ -154,7 +154,7 @@
         "packages/react-centrifugo/src/types/CentrifugeConfiguration.ts": "847322e76f554150332651a2f4a33a69a951511ac7ac27b552753a419a19b840",
         "packages/react-centrifugo/src/utils/createCentrifugoAdapter.ts": "3ac4117d33e246de940d26a2510390b9e60ffaadc38fc28a90b9feb3cf2934ef"
       },
-      "head": "2c69346daacb813dced021ac81e92dca0bf468ef",
+      "head": "4ea8ef1cffb721ec629dd6a515b56cb04a7bd8e9",
       "outcome": "no-change",
       "reason": "Release 0.3.1: version, changelog and library_version only",
       "evidence": [
@@ -166,7 +166,7 @@
       "snapshot": {
         "CONTRIBUTING.md": "d8bb8ef688db5b2f3976a1dfebe32999e7df76e27eec2cf6db6966a4626256da"
       },
-      "head": "1c414bc801cf6d9344bf9887ab3249195b377322",
+      "head": "e247c746ee9eaa181a3f1b167726e7956d05c383",
       "outcome": "no-change",
       "reason": "Contributor guide and check script only; no skill teaches them",
       "evidence": [
@@ -178,7 +178,7 @@
       "snapshot": {
         "packages/react-centrifugo/README.md": "0e3a9963156ccc87a8a1354883d086a0a71bd9976626b9db17066884e6944a66"
       },
-      "head": "68386927c1d515b7b3d980d097dcd1c683f0929d",
+      "head": "a5b1e164cac70b7619d92f8d2ce7c38667bd798a",
       "outcome": "no-change",
       "reason": "Marked an unclosed provider fragment no-check for verify-snippets",
       "evidence": ["git diff packages/react-centrifugo/README.md"]
@@ -188,7 +188,7 @@
       "snapshot": {
         "scripts/snippets.ambient.d.ts": "a5bdc35d42aa53647044cb086a6b559bd1c05acae8e5deb24aaa62c7f5629572"
       },
-      "head": "68386927c1d515b7b3d980d097dcd1c683f0929d",
+      "head": "a5b1e164cac70b7619d92f8d2ce7c38667bd798a",
       "outcome": "no-change",
       "reason": "Build tooling: the snippet verifier and the application declarations it compiles against",
       "evidence": ["pnpm verify:snippets runs in pnpm check after lint:skills"]
@@ -198,7 +198,7 @@
       "snapshot": {
         "scripts/snippets.modules.d.ts": "b058ea65645400348f1243bfaf1ade0fb4dd137185faa56098b26f937f8d1ed7"
       },
-      "head": "68386927c1d515b7b3d980d097dcd1c683f0929d",
+      "head": "a5b1e164cac70b7619d92f8d2ce7c38667bd798a",
       "outcome": "no-change",
       "reason": "Build tooling: the snippet verifier and the application declarations it compiles against",
       "evidence": ["pnpm verify:snippets runs in pnpm check after lint:skills"]
@@ -208,7 +208,7 @@
       "snapshot": {
         "scripts/verify-snippets.mjs": "a881ce91c72b4c6b32f2869e36693cd22e85d5c92b9c1634b0ebb76d6336f4eb"
       },
-      "head": "68386927c1d515b7b3d980d097dcd1c683f0929d",
+      "head": "a5b1e164cac70b7619d92f8d2ce7c38667bd798a",
       "outcome": "no-change",
       "reason": "Build tooling: the snippet verifier and the application declarations it compiles against",
       "evidence": ["pnpm verify:snippets runs in pnpm check after lint:skills"]
@@ -218,7 +218,7 @@
       "snapshot": {
         ".github/workflows/docs.test.yml": "54b1e0c5000d665d8d0bff5ec990b27c8ac14e56d42e98001cd6d59d5aa5aeda"
       },
-      "head": "920038208f84c4981187eb3ef5c8e2bce4df7cc2",
+      "head": "89ea25758af13337406b732f6a9c338629e6936d",
       "outcome": "no-change",
       "reason": "CI trigger only: the docs workflow also runs on pushes to main",
       "evidence": [
@@ -230,7 +230,7 @@
       "snapshot": {
         "CHANGELOG.md": "275d1f97a50c3e7a03e062d6bda90b41a9f710744fe6dc078023ddc29c72614a"
       },
-      "head": "2c69346daacb813dced021ac81e92dca0bf468ef",
+      "head": "4ea8ef1cffb721ec629dd6a515b56cb04a7bd8e9",
       "outcome": "no-change",
       "reason": "Release 0.3.1: version, changelog and library_version only",
       "evidence": [
@@ -242,7 +242,7 @@
       "snapshot": {
         "pnpm-workspace.yaml": "4ca2f7c9c74bfb66823d086d6849ab59629c53c8914732cb7b50597d9fe186c6"
       },
-      "head": "2c69346daacb813dced021ac81e92dca0bf468ef",
+      "head": "4ea8ef1cffb721ec629dd6a515b56cb04a7bd8e9",
       "outcome": "no-change",
       "reason": "Release 0.3.1: version, changelog and library_version only",
       "evidence": [
