@@ -18,7 +18,7 @@ metadata:
   type: framework
   framework: react
   library: react-centrifugo
-  library_version: "0.3.0"
+  library_version: "0.3.1"
 sources:
   - src/hooks/useCentrifuge.ts
   - src/hooks/useSubscriptionEvent.ts

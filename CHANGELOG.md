@@ -1,5 +1,9 @@
 # Changelog
 
+## react-centrifugo 0.3.1 — 2026-12-14
+
+- Ships the `centrifuge-provider`, `connection-state`, `presence-and-history`, `realtime-authentication`, `subscribe-to-channels` and `typed-events` agent skills. `npx @tanstack/intent@latest install` adds guidance to load them to an agent config file.
+
 ## react-centrifugo 0.3.0 — 2026-09-17
 
 The hooks now run on [simulcast](https://priemskiyyy.github.io/simulcast/) and its Centrifugo adapter, which own subscription sharing and cleanup. `useChannel`, `useChannelDemand`, `useChannelStatus`, `useConnectionState`, and `createChannelEventHooks` are re-exported from `@priemskiyyy/simulcast-react` unchanged. This package keeps the three hooks that reach Centrifugo's native SDK surface.
