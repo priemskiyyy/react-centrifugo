@@ -2,13 +2,12 @@
 name: connection-state
 description: >
   Use when showing or reacting to the Centrifugo connection in a React or
-  React Native app with react-centrifugo: an offline or reconnecting banner
-  with useConnectionState, side effects on state changes, native client
-  events (connected, disconnected with code and reason, connecting, error,
-  state) with useClientEvent, the native client from useCentrifuge across
-  reconnects and session changes, and why the app must not reconnect by
-  hand. Not for tokens and refusals (realtime-authentication) or per-channel
-  status (subscribe-to-channels).
+  React Native app with react-centrifugo: an offline or reconnecting banner,
+  running code when the connection changes or comes back, showing why it
+  disconnected, using the native client across reconnects, and handling a
+  dropped connection without reconnecting by hand. Not for tokens and
+  refusals (realtime-authentication) or per-channel status
+  (subscribe-to-channels).
 metadata:
   purpose: >
     Teach how to read the connection state from the subscribed hook
@@ -33,7 +32,15 @@ requires:
 
 # Connection state with react-centrifugo
 
-Read centrifuge-provider first: the provider owns the client, and these hooks observe it. `useConnectionState` is re-exported from `@priemskiyyy/simulcast-react`; `useClientEvent` and `useCentrifuge` are this package's own.
+Read centrifuge-provider first: the provider owns the client, and these hooks observe it. `useConnectionState` is re-exported from `@priemskiyyy/simulcast-react`. `useClientEvent` and `useCentrifuge` are this package's own.
+
+## Rules
+
+- Render the connection with `const state = useConnectionState()`. See Setup.
+- React to a change with `useConnectionState(onChange)`, never with an effect on the value. See "Read the state, or react to its changes".
+- Run work on each connection in `useClientEvent("connected", ...)`. See "Act on every connection".
+- Take codes and reasons from `useClientEvent`, and the state itself from `useConnectionState`. See "Show why the connection dropped".
+- Never call `connect()` or `disconnect()`: Centrifuge reconnects on its own. See "Leave reconnecting to the SDK".
 
 ## Setup
 
@@ -51,34 +58,42 @@ export const ConnectionBanner = () => {
 };
 ```
 
-`useConnectionState()` returns `"disconnected" | "connecting" | "connected"` and re-renders on every change. Centrifugo's `connecting` covers reconnect attempts, so the three states map one to one. It reads `disconnected` whenever no session is active: on the server, during the first hydration render, before sign-in and after sign-out.
+- `useConnectionState()` returns one of three states and re-renders on every change. The states are `"disconnected"`, `"connecting"` and `"connected"`.
+- Centrifugo's `connecting` covers reconnect attempts, so the three states map one to one.
+- It reads `disconnected` whenever no session is active: on the server, during the first hydration render, before sign-in and after sign-out.
 
 ## Core Patterns
 
 ### Read the state, or react to its changes
 
-`useConnectionState` has a read form and a react form:
+Use the callback form whenever a component must act on a change.
 
 ```tsx
 import { useConnectionState } from "react-centrifugo";
 import type { ConnectionState } from "react-centrifugo";
 
-type ConnectionLoggerProps = {
+type ConnectionStatusProps = {
   track: (state: ConnectionState) => void;
 };
 
-export const ConnectionLogger = ({ track }: ConnectionLoggerProps) => {
-  useConnectionState((state) => {
-    track(state);
+export const ConnectionStatus = ({ track }: ConnectionStatusProps) => {
+  const state = useConnectionState((next) => {
+    track(next);
   });
 
-  return null;
+  return <span>{state}</span>;
 };
 ```
 
-`const state = useConnectionState()` reads the state and re-renders on every change. `useConnectionState(onChange)` also calls `onChange` with each later state, never with the current one, and always with the current render's props; `const state = useConnectionState(onChange)` does both. The callback may be async, and a throw or rejection is rethrown in a microtask without stopping other listeners. React to a change in the callback, and read the return value when you need the state now.
+- `useConnectionState()` returns the state and re-renders on every change.
+- `useConnectionState(onChange)` returns the same state and also calls `onChange` with each later state.
+- The callback never runs for the current value. Read the return value when you need the state now.
+- It always sees the current render's props, so it needs no `useCallback`.
+- It may be async. A throw or a rejection is rethrown in a microtask, and other listeners still run.
 
-### Read native client events for their context
+### Show why the connection dropped
+
+Use `useClientEvent` for the context an event carries, such as a code and a reason.
 
 ```tsx
 import type { DisconnectedContext } from "centrifuge";
@@ -107,11 +122,26 @@ export const LastDisconnect = () => {
 };
 ```
 
-`useClientEvent(event, handler)` listens on the current native client with Centrifugo's own contexts: `connecting` and `disconnected` (`code`, `reason`), `connected` (`client`, `transport`, `data`), `error` (`type`, `error`), `state` (`oldState`, `newState`), and server-side subscription events (`publication`, `join`, `leave`, `subscribed`, `subscribing`, `unsubscribed`) plus `message`. It opens nothing, follows session replacement, and keeps the handler current without re-attaching. The handler's return value is dropped, so catch a rejection inside it; a throw escapes into the Centrifuge SDK that emitted the event. Keep the context in state when you render it, as here, and format it while rendering.
+- Keep the event's context in state, and format it while rendering.
+- The handler always sees the current render's props without re-attaching. It opens nothing and follows session replacement.
+- Its return value is dropped, so catch a rejection inside the handler. A throw escapes into the Centrifuge SDK that emitted the event.
+- Listeners attach after the provider has started the session, so they miss what the SDK emits synchronously at startup, such as the first `connecting`. Events are never replayed.
 
-Listeners attach after the provider has started the session, so they miss what the SDK emits synchronously at startup, such as the first `connecting`. Events are never replayed. Use them for codes, reasons and old/new pairs; use `useConnectionState` for the state itself.
+`useClientEvent(event, handler)` forwards Centrifugo's own context for each client event:
+
+| Event                                       | Context                                |
+| ------------------------------------------- | -------------------------------------- |
+| `connecting` and `disconnected`             | `code` and `reason`                    |
+| `connected`                                 | `client`, `transport` and `data`       |
+| `error`                                     | `type` and `error`                     |
+| `state`                                     | `oldState` and `newState`              |
+| `publication`, `join`, `leave`              | the server-side subscription's context |
+| `subscribed`, `subscribing`, `unsubscribed` | the server-side subscription's context |
+| `message`                                   | the message's `data`                   |
 
 ### Act on every connection
+
+Use a `connected` listener for work that must run each time the connection opens.
 
 ```tsx
 import { useCentrifuge, useClientEvent } from "react-centrifugo";
@@ -133,54 +163,19 @@ export const RoomResync = ({ room }: RoomResyncProps) => {
 };
 ```
 
-`useCentrifuge()` keeps the same `Centrifuge` through connection loss and reconnects; it changes only when the provider builds, replaces or releases a client, so an effect keyed on it runs once per session. Work that belongs to each connection goes in a `connected` listener: it runs for every connection that opens while the component is mounted, reconnects included, and follows session replacement. A component that mounts on a live connection gets no call for it, which suits work that catches up after a gap.
+- `useCentrifuge()` keeps the same `Centrifuge` through connection loss and reconnects. It changes only when the provider builds, replaces or releases a client, so an effect keyed on it runs once per session.
+- The `connected` listener runs for every connection that opens while the component is mounted, reconnects included, and follows session replacement.
+- A component that mounts on a live connection gets no call for it, which suits work that catches up after a gap.
 
 ### Leave reconnecting to the SDK
 
-A temporary transport loss does not tear down subscriptions or lose recovery positions: Centrifuge reconnects with backoff, and the existing subscriptions resume. Nothing in react-centrifugo disposes anything on connection events. An `unauthorized` disconnect is final by design and ends only with a new session (realtime-authentication).
+A temporary transport loss needs no code.
+
+- It does not tear down subscriptions or lose recovery positions: Centrifuge reconnects with backoff, and the existing subscriptions resume.
+- Nothing in react-centrifugo disposes anything on connection events.
+- An `unauthorized` disconnect is final by design and ends only with a new session. Read realtime-authentication for refusals.
 
 ## Common Mistakes
-
-### HIGH: Rebuilding the state from events
-
-Wrong:
-
-```tsx
-import { useState } from "react";
-import { useClientEvent } from "react-centrifugo";
-
-export const ConnectionBanner = () => {
-  const [state, setState] = useState("disconnected");
-
-  useClientEvent("state", ({ newState }) => {
-    setState(newState);
-  });
-
-  return state === "connected" ? null : <p>Offline</p>;
-};
-```
-
-Correct:
-
-```tsx
-import { useConnectionState } from "react-centrifugo";
-
-export const ConnectionBanner = () => {
-  const state = useConnectionState();
-
-  return state === "connected" ? null : <p>Offline</p>;
-};
-```
-
-The listener attaches after the session started and events are not replayed, so the copy misses the first transition and starts from a guess. The hook subscribes to the runtime's own state. Source: docs/hooks.md#useclientevent.
-
-### HIGH: Reconnecting by hand
-
-Centrifuge reconnects on its own with backoff while the state is `connecting`, and reaches `disconnected` only when it stops for good, so calling `client.connect()` in a `disconnected` handler retries a refusal the server meant as final. Toggling `session.enabled` or the provider's `key` when the connection drops replaces the native client, so its channels resubscribe without recovery positions. Let Centrifuge reconnect; start a new session only when the identity or configuration changes. Source: docs/error-handling.md#reconnects.
-
-### MEDIUM: Showing "offline" for `disconnected`
-
-`disconnected` is also the server-render, first-hydration, signed-out and disabled value, so an "offline" banner keyed on it flashes in server-rendered markup and shows to signed-out users. Show "reconnecting" for `connecting`, or only after the state has been `connected` once. Source: docs/server-rendering.md.
 
 ### HIGH: Watching the hook's value with `useEffect`
 
@@ -227,12 +222,78 @@ export const ConnectionLogger = ({ track }: ConnectionLoggerProps) => {
 
 The effect reports the mount as a change, acts a render after each real one, runs again whenever `track` changes identity, and runs once per mounted component. The callback runs once per change and always calls the current `track`. Source: docs/hooks.md#useconnectionstate.
 
+### HIGH: Rebuilding the state from events
+
+Wrong:
+
+```tsx
+import { useState } from "react";
+import { useClientEvent } from "react-centrifugo";
+
+export const ConnectionBanner = () => {
+  const [state, setState] = useState("disconnected");
+
+  useClientEvent("state", ({ newState }) => {
+    setState(newState);
+  });
+
+  return state === "connected" ? null : <p>Offline</p>;
+};
+```
+
+Correct:
+
+```tsx
+import { useConnectionState } from "react-centrifugo";
+
+export const ConnectionBanner = () => {
+  const state = useConnectionState();
+
+  return state === "connected" ? null : <p>Offline</p>;
+};
+```
+
+The listener attaches after the session started and events are not replayed, so the copy misses the first transition and starts from a guess. The hook subscribes to the runtime's own state. Source: docs/hooks.md#useclientevent.
+
+### HIGH: Reconnecting by hand
+
+Wrong:
+
+```tsx no-check
+useClientEvent("disconnected", () => {
+  client?.connect();
+});
+```
+
+Correct:
+
+```tsx
+import { useConnectionState } from "react-centrifugo";
+
+export const ReconnectingNotice = () => {
+  const state = useConnectionState();
+
+  if (state !== "connecting") {
+    return null;
+  }
+
+  return <p role="status">Reconnecting…</p>;
+};
+```
+
+Centrifuge reconnects on its own with backoff while the state is `connecting`, and reaches `disconnected` only when it stops for good, so `connect()` retries a refusal the server meant as final. Toggling `session.enabled` or the provider's `key` on a drop replaces the native client, and its channels resubscribe without recovery positions; start a new session only when the identity or configuration changes. Source: docs/error-handling.md#reconnects.
+
+### MEDIUM: Showing "offline" for `disconnected`
+
+`disconnected` is also the server-render, first-hydration, signed-out and disabled value, so an "offline" banner keyed on it flashes in server-rendered markup and shows to signed-out users. Show "reconnecting" for `connecting`, or only after the state has been `connected` once. Source: docs/server-rendering.md.
+
 ### MEDIUM: Expecting `useCentrifuge` to change on reconnect
 
 An effect keyed only on `client` runs once per session, not once per reconnect. Run per-connection work in `useClientEvent("connected", ...)` instead of adding `useConnectionState()` to the effect's dependencies. Source: docs/hooks.md#usecentrifuge.
 
 ## Completion
 
-- Connection UI reads `useConnectionState()`; no component stores the connection state in `useState` or lists it in an effect's dependencies.
-- Killing the network shows `connecting` and restoring it returns to `connected` with subscriptions resumed and no extra client built.
-- No code calls `connect()` or `disconnect()` on the Centrifuge client.
+- Search for `useEffect` next to `useConnectionState` and for `useState` holding a connection state. Expect neither; move the reaction into the callback form and read the state from the hook.
+- Turn the network off. Expect `connecting` within seconds; `disconnected` instead means the SDK gave up, so check for an `unauthorized` refusal.
+- Turn it back on. Expect `connected` with the subscriptions resumed and no extra client in the network panel; a second WebSocket means something rebuilt the client.
+- Search for `.connect()` and `.disconnect()` on the Centrifuge client. Expect none; replace them with session changes on the provider.

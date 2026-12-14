@@ -9,15 +9,16 @@ skills:
     domain: setup
     package: packages/react-centrifugo
     path: skills/centrifuge-provider/SKILL.md
+    references:
+      - references/server-rendering.md
     description: >
       Use when adding Centrifugo realtime to a React or React Native app with
-      react-centrifugo: mounting one CentrifugeProvider at the root, choosing
-      session.id and session.enabled for sign-in, sign-out and account switches,
-      changing the endpoint or options of a running client, registering
-      CentrifugeRealtimeClient so publication.native is typed, server rendering,
-      Next.js client components, React Native, tests that render realtime
-      components, and the simulcast devtools panel. Not for tokens
-      (realtime-authentication) or channel hooks (subscribe-to-channels).
+      react-centrifugo: setting up the provider, connecting after sign-in and
+      disconnecting on sign-out, switching accounts or servers, typing
+      Centrifugo's native data, rendering on the server or in Next.js, rendering
+      realtime components in tests, and inspecting channels in development. Not
+      for tokens (realtime-authentication) or receiving publications
+      (subscribe-to-channels).
     sources:
       - src/context/CentrifugeProvider.tsx
       - src/types/CentrifugeConfiguration.ts
@@ -42,13 +43,12 @@ skills:
     path: skills/realtime-authentication/SKILL.md
     description: >
       Use when authenticating Centrifugo connections or private channels in a
-      React app with react-centrifugo: connection tokens with options.getToken,
-      subscription tokens with getSubscriptionOptions, token refresh and expiry,
-      signing out or switching accounts, stopping retries with UnauthorizedError
-      when the backend refuses a token, credentials that rotate during a
-      session, and writing the token callbacks against your own API. Not for
-      mounting the provider (centrifuge-provider) or reading channel status
-      (subscribe-to-channels).
+      React app with react-centrifugo: fetching connection and channel tokens
+      from your backend, refreshing tokens before they expire, stopping retries
+      when the backend refuses a token, rotating credentials during a session,
+      telling the user their session expired, and signing out or switching
+      accounts. Not for mounting the provider (centrifuge-provider) or reading
+      channel status (subscribe-to-channels).
     sources:
       - src/types/CentrifugeConfiguration.ts
       - src/utils/createCentrifugoAdapter.ts
@@ -70,14 +70,12 @@ skills:
     path: skills/subscribe-to-channels/SKILL.md
     description: >
       Use when receiving Centrifugo publications in React or React Native
-      components with react-centrifugo: useChannel with handlers, enabled and
-      parse, the publication's native context (offset, tags, info), sharing one
-      subscription between components, cleanup on unmount or channel change,
-      useChannelDemand, useChannelStatus for subscribing, subscribed, detached
-      and unsubscribed states and errors, useSubscriptionEvent for native
-      subscription events, and handler errors. Not for typing several event
-      types on one channel (typed-events) or presence and history
-      (presence-and-history).
+      components with react-centrifugo: listening to a channel, subscribing only
+      while a condition holds, reading a publication's offset, tags or author,
+      sharing one subscription between components, showing whether a channel is
+      live, retrying or refused, showing why the server refused a channel, and
+      handling errors thrown in handlers. Not for typing several event types on
+      one channel (typed-events) or presence and history (presence-and-history).
     sources:
       - src/index.ts
       - src/hooks/useSubscriptionEvent.ts
@@ -101,13 +99,12 @@ skills:
     path: skills/connection-state/SKILL.md
     description: >
       Use when showing or reacting to the Centrifugo connection in a React or
-      React Native app with react-centrifugo: an offline or reconnecting banner
-      with useConnectionState, side effects on state changes, native client
-      events (connected, disconnected with code and reason, connecting, error,
-      state) with useClientEvent, the native client from useCentrifuge across
-      reconnects and session changes, and why the app must not reconnect by
-      hand. Not for tokens and refusals (realtime-authentication) or per-channel
-      status (subscribe-to-channels).
+      React Native app with react-centrifugo: an offline or reconnecting banner,
+      running code when the connection changes or comes back, showing why it
+      disconnected, using the native client across reconnects, and handling a
+      dropped connection without reconnecting by hand. Not for tokens and
+      refusals (realtime-authentication) or per-channel status
+      (subscribe-to-channels).
     sources:
       - src/hooks/useClientEvent.ts
       - src/hooks/useCentrifuge.ts
@@ -130,13 +127,11 @@ skills:
     path: skills/typed-events/SKILL.md
     description: >
       Use when typing Centrifugo publications in React with react-centrifugo:
-      declaring a payload type on useChannel versus validating with parse,
-      several event types multiplexed on one channel with an event map,
-      createChannelEventHooks and the decode function Centrifugo envelopes need,
-      channel types enforced per event, and generating named hooks such as
-      useMessageCreated with @priemskiyyy/simulcast-codegen (runtime
-      react-centrifugo, generate, check, watch). Not for subscription lifecycle
-      or channel status (subscribe-to-channels).
+      declaring a payload type, validating payloads from the server, handling
+      several event types sent on one channel, writing the decoder that reads
+      your server's envelope, and generating a named hook per event with
+      simulcast-codegen. Not for subscription lifecycle or channel status
+      (subscribe-to-channels).
     sources:
       - src/index.ts
       - src/hooks/hooks.test.tsx
@@ -158,14 +153,16 @@ skills:
     domain: native-api
     package: packages/react-centrifugo
     path: skills/presence-and-history/SKILL.md
+    references:
+      - references/publish-and-rpc.md
     description: >
       Use when calling Centrifugo's own API from React with react-centrifugo:
-      showing who is online with presence, presenceStats and join/leave events,
-      loading channel history and refetching after a reconnect whose recovery
-      failed (recovered, wasRecovering), deduplicating by offset, publishing
-      from the client, calling RPC methods, and per-channel subscription options
-      such as joinLeave and recoverable. Not for receiving publications
-      (subscribe-to-channels) or connection tokens (realtime-authentication).
+      showing who is online and keeping that list current, counting online
+      users, loading channel history and reloading it after a reconnect that
+      missed messages, avoiding duplicate messages, publishing from the client,
+      calling RPC methods, and requesting the channel options those features
+      need. Not for receiving publications (subscribe-to-channels) or connection
+      tokens (realtime-authentication).
     sources:
       - src/hooks/useCentrifuge.ts
       - src/hooks/useSubscriptionEvent.ts

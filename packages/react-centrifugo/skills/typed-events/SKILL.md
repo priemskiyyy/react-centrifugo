@@ -2,13 +2,11 @@
 name: typed-events
 description: >
   Use when typing Centrifugo publications in React with react-centrifugo:
-  declaring a payload type on useChannel versus validating with parse,
-  several event types multiplexed on one channel with an event map,
-  createChannelEventHooks and the decode function Centrifugo envelopes need,
-  channel types enforced per event, and generating named hooks such as
-  useMessageCreated with @priemskiyyy/simulcast-codegen (runtime
-  react-centrifugo, generate, check, watch). Not for subscription lifecycle
-  or channel status (subscribe-to-channels).
+  declaring a payload type, validating payloads from the server, handling
+  several event types sent on one channel, writing the decoder that reads
+  your server's envelope, and generating a named hook per event with
+  simulcast-codegen. Not for subscription lifecycle or channel status
+  (subscribe-to-channels).
 metadata:
   purpose: >
     Teach how to type publications from one event map and a decoder
@@ -35,6 +33,13 @@ requires:
 # Typed events with react-centrifugo
 
 Read centrifuge-provider and subscribe-to-channels first: typed event hooks are `useChannel` underneath, with the same sharing, cleanup and `enabled` option. `createChannelEventHooks` is re-exported from `@priemskiyyy/simulcast-react`.
+
+## Rules
+
+- Describe every event once in an event map, and create `useChannelEvent` once at module level with a `decode` function. See Setup.
+- Validate payloads you do not control with `parse`; a generic only declares the type. See "Validate payloads at runtime with `parse`".
+- Never switch on a type field and cast inside `useChannel`. See "Handle one event with its payload type".
+- Commit generated hooks and run `simulcast-codegen check` in CI. See "Generate a named hook per event".
 
 ## Setup
 
@@ -82,11 +87,15 @@ export const { useChannelEvent } = createChannelEventHooks<Events>({
 });
 ```
 
-Centrifugo publications carry no event name, so the decoder is required: it receives the whole publication (`{ data, native }`) and returns `{ eventType, payload }`, or `null` to ignore the publication. This one reads `{ "name": "message.created", "body": { ... } }`; match your server's envelope.
+- Centrifugo publications carry no event name, so the decoder is required.
+- It receives the whole publication, `{ data, native }`, and returns `{ eventType, payload }`, or `null` to ignore the publication.
+- This one reads `{ "name": "message.created", "body": { ... } }`. Match your server's envelope.
 
 ## Core Patterns
 
 ### Handle one event with its payload type
+
+Use `useChannelEvent` whenever a channel carries more than one event type.
 
 ```tsx
 import { useState } from "react";
@@ -112,9 +121,14 @@ export const RoomMessages = ({ roomId }: RoomMessagesProps) => {
 };
 ```
 
-The payload type comes from the map, and the channel must match the event's `channel` type: `useChannelEvent("billing", "message.created", ...)` is a compile error. Listeners for different events on the same channel share one native subscription. The handler's second argument is the publication, as with `useChannel`.
+- The payload type comes from the map.
+- The channel must match the event's `channel` type, so `useChannelEvent("billing", "message.created", ...)` is a compile error.
+- Listeners for different events on the same channel share one native subscription.
+- The handler's second argument is the publication, as with `useChannel`.
 
 ### Validate payloads at runtime with `parse`
+
+Use `parse` for payloads that arrive from outside your control.
 
 ```tsx
 import type { Message } from "src/realtime/events";
@@ -149,9 +163,14 @@ export const MessageCounter = ({ roomId, onMessage }: MessageCounterProps) => {
 };
 ```
 
-`parse` runs only for publications whose decoded event matches, and must return that event's payload type, so validation cannot drift from the map. A schema library's parse function works the same way (`parse: messageSchema.parse`). A throwing parser is reported like a throwing handler and skips that publication for this consumer only.
+- `parse` runs only for publications whose decoded event matches.
+- It must return that event's payload type, so validation cannot drift from the map.
+- A schema library's parse function works the same way: `parse: messageSchema.parse`.
+- A throwing parser is reported like a throwing handler, and skips that publication for this consumer only.
 
 ### Type a single-payload channel without a map
+
+Use `useChannel` with `parse` when a channel carries one payload shape.
 
 ```tsx
 import { useChannel } from "react-centrifugo";
@@ -175,9 +194,13 @@ export const VisitorCount = ({ onCount }: VisitorCountProps) => {
 };
 ```
 
-`useChannel<T>(channel, handler)` declares the wire type and validates nothing; `parse` validates and its return type is inferred. Supplying both requires them to agree. Use the generic for trusted payloads and `parse` at trust boundaries.
+- `useChannel<T>(channel, handler)` declares the wire type and validates nothing.
+- `parse` validates, and its return type is inferred. Supplying both requires them to agree.
+- Use the generic for trusted payloads and `parse` at trust boundaries.
 
 ### Generate a named hook per event
+
+Use simulcast-codegen when you want one hook per event, such as `useMessageCreated`.
 
 ```sh
 pnpm add -D @priemskiyyy/simulcast-codegen typescript
@@ -201,7 +224,10 @@ simulcast-codegen generate
 simulcast-codegen check
 ```
 
-`message.created` becomes `useMessageCreated(channel, handler, options)` with the same channel and payload constraints; payload types reference the map, so editing `Message` needs no regeneration, while adding or renaming an event does. Set `runtime` to `react-centrifugo` so generated files import their types from this package. Commit the output directory with its `.simulcast-codegen.json` manifest, run `check` in CI before typechecking (it exits 1 when files are stale), and use `watch` while editing. Rename a hook with `"hookNames": { "message.created": "useNewMessage" }`. Codegen needs Node `>=22.18` and TypeScript `>=5.8 <6`.
+- `message.created` becomes `useMessageCreated(channel, handler, options)` with the same channel and payload constraints. Rename a hook with `"hookNames": { "message.created": "useNewMessage" }`.
+- Payload types reference the map, so editing `Message` needs no regeneration, while adding or renaming an event does. Set `runtime` to `react-centrifugo` so generated files import their types from this package.
+- Commit the output directory with its `.simulcast-codegen.json` manifest. Run `check` in CI before typechecking: it exits 1 when files are stale. Use `watch` while editing.
+- Codegen needs Node `>=22.18` and TypeScript `>=5.8 <6`.
 
 ## Common Mistakes
 
@@ -216,19 +242,142 @@ import type { Events } from "src/realtime/events";
 export const { useChannelEvent } = createChannelEventHooks<Events>();
 ```
 
-Correct: pass `decode`, as in Setup. Without it the default decoder uses the provider's event name, which Centrifugo publications never have, so every publication is ignored and no handler ever runs, with no error. Source: docs/typed-events.md#write-the-decoder.
+Correct:
+
+```ts
+import { createChannelEventHooks } from "react-centrifugo";
+import type { Events } from "src/realtime/events";
+
+export const { useChannelEvent } = createChannelEventHooks<Events>({
+  decode: ({ data }) => {
+    if (typeof data !== "object" || data === null) {
+      return null;
+    }
+
+    if (!("name" in data) || typeof data.name !== "string") {
+      return null;
+    }
+
+    if (!("body" in data)) {
+      return null;
+    }
+
+    return { eventType: data.name, payload: data.body };
+  },
+});
+```
+
+Without `decode` the default decoder uses the provider's event name, which Centrifugo publications never have. Every publication is ignored and no handler ever runs, with no error. Source: docs/typed-events.md#write-the-decoder.
 
 ### HIGH: Decoding `data` as if it were the publication's payload
 
-`decode: (data) => ...` written against 0.2 treats the publication `{ data, native }` as the envelope, so its fields are never found. The decoder receives the publication; destructure `data`. Source: CHANGELOG.md.
+Wrong:
+
+```ts no-check
+decode: (data) => {
+  if (!("name" in data)) {
+    return null;
+  }
+
+  return { eventType: data.name, payload: data.body };
+},
+```
+
+Correct:
+
+```ts
+import { createChannelEventHooks } from "react-centrifugo";
+import type { Events } from "src/realtime/events";
+
+export const { useChannelEvent } = createChannelEventHooks<Events>({
+  decode: ({ data }) => {
+    if (typeof data !== "object" || data === null) {
+      return null;
+    }
+
+    if (!("name" in data) || typeof data.name !== "string") {
+      return null;
+    }
+
+    if (!("body" in data)) {
+      return null;
+    }
+
+    return { eventType: data.name, payload: data.body };
+  },
+});
+```
+
+A decoder written against 0.2 treats the publication `{ data, native }` as the envelope, so its fields are never found. The decoder receives the publication; destructure `data`. Source: CHANGELOG.md.
 
 ### HIGH: Switching on a type field and casting in `useChannel`
 
-`useChannel("rooms:demo", (data) => { if ((data as Envelope).name === "message.created") ... })` repeats the map by hand, loses the channel check and casts the payload. Declare the event map and use `useChannelEvent`. Source: docs/typed-events.md.
+Wrong:
+
+```tsx no-check
+useChannel("rooms:demo", (data) => {
+  if ((data as Envelope).name === "message.created") {
+    onMessage((data as Envelope).body as Message);
+  }
+});
+```
+
+Correct:
+
+```tsx
+import type { Message } from "src/realtime/events";
+import { useChannelEvent } from "src/realtime/useChannelEvent";
+
+type DemoMessagesProps = { onMessage: (message: Message) => void };
+
+export const DemoMessages = ({ onMessage }: DemoMessagesProps) => {
+  useChannelEvent("rooms:demo", "message.created", onMessage);
+
+  return null;
+};
+```
+
+The cast repeats the map by hand, loses the channel check and trusts the payload blindly. Declare the event map and use `useChannelEvent`. Source: docs/typed-events.md.
 
 ### HIGH: Treating the generic as validation
 
-`useChannel<Message>(...)` accepts whatever the server sends; a malformed payload reaches the handler typed as `Message`. Use `parse` for data you do not control. Source: docs/getting-started.md#type-the-payload.
+Wrong:
+
+```tsx no-check
+useChannel<Message>("rooms:demo", onMessage);
+```
+
+Correct:
+
+```tsx
+import { useChannel } from "react-centrifugo";
+import type { Message } from "src/realtime/events";
+
+const parseMessage = (data: unknown): Message => {
+  if (
+    typeof data !== "object" ||
+    data === null ||
+    !("id" in data) ||
+    typeof data.id !== "string" ||
+    !("text" in data) ||
+    typeof data.text !== "string"
+  ) {
+    throw new Error("Invalid message payload");
+  }
+
+  return { id: data.id, text: data.text };
+};
+
+type CheckedMessagesProps = { onMessage: (message: Message) => void };
+
+export const CheckedMessages = ({ onMessage }: CheckedMessagesProps) => {
+  useChannel("rooms:demo", onMessage, { parse: parseMessage });
+
+  return null;
+};
+```
+
+The generic accepts whatever the server sends, so a malformed payload reaches the handler typed as `Message`. Use `parse` for data you do not control. Source: docs/getting-started.md#type-the-payload.
 
 ### MEDIUM: Calling `createChannelEventHooks` inside a component
 
@@ -236,10 +385,12 @@ It builds a new hook on every render. Call it once in a module and export `useCh
 
 ### MEDIUM: Generating without `runtime`, or editing generated files
 
-Without `"runtime": "react-centrifugo"`, generated hooks import from the generator's default binding, `@priemskiyyy/simulcast-react`, instead of this package. The next `generate` overwrites an edited hook, and fails with `CodegenFailure` when a file it would write or remove lacks the generated header; change the map or `hookNames` and regenerate instead. Source: docs/codegen.md.
+Without `"runtime": "react-centrifugo"`, generated hooks import from the generator's default binding, `@priemskiyyy/simulcast-react`, instead of this package. The next `generate` overwrites an edited hook, and fails with `CodegenFailure` when a file it would write or remove lacks the generated header. Change the map or `hookNames` and regenerate instead. Source: docs/codegen.md.
 
 ## Completion
 
-- Every event a channel carries is in the map, and handlers receive typed payloads without casts.
-- A publication with an unknown envelope is ignored; a known one reaches only its event's handlers.
-- `simulcast-codegen check` exits 0 in CI after `generate`, when codegen is used.
+- Search handlers for `as` casts on `data`. Expect none; add the event to the map and handle it with `useChannelEvent`.
+- Run `tsc`. Expect typed payloads in every handler; a payload typed `unknown` means the event is missing from the map.
+- Publish an envelope with an unknown name. Expect no handler to run; a handler that runs means the decoder accepts too much.
+- Publish a known event. Expect only that event's handlers to run; nothing running means the decoder misreads your envelope.
+- Run `simulcast-codegen check` in CI after `generate`, when codegen is used. Expect exit code 0; exit code 1 means the generated files are stale, so run `generate` and commit.

@@ -3,139 +3,143 @@
   "baseline": "e954488fc004d20f51c7061ad569fbba46ce701c",
   "items": {
     "skill:packages/react-centrifugo/skills/centrifuge-provider/SKILL.md": {
-      "fingerprint": "ff3b2ae3a0f55d2fffc2b6c6fc4e8fab168a0b180c16a5b63872ca6ada8cabb6",
+      "fingerprint": "3f85565ccc8965da3d433c2cd076639a44f407450c6181b02dc8ae47f80f10da",
       "snapshot": {
         "docs/configuration.md": "b0be8b1ddfa9c9d5ebd54339c1a7dd43f42f13ba0b7d0833bc53f6c3bffb0e8f",
         "docs/devtools.md": "1a9f161de48c6d5827743adf3685b2c4b1c7f4109e87b6708eaa7e803ecd8caf",
         "docs/getting-started.md": "b8dadfe158bf8cd722698119bad5a9dfe186353a5a41a788b20edba205ed8e46",
         "docs/hooks.md": "d7cbecb73d659d2a325e3a15e84acdb3aa801caebb003924df0413f5b79e629c",
         "docs/server-rendering.md": "dd7d350b98f799b4b1ad523b76f70abaaf174efe082861408e9c5b90c2c8515d",
-        "packages/react-centrifugo/skills/centrifuge-provider/SKILL.md": "00388a4809503ab104a3f60852b76a6a553d205832bbb81ff875c08974765547",
+        "packages/react-centrifugo/skills/centrifuge-provider/SKILL.md": "60303726ab5ff27b57233d36b53870dc8f22fb8990596249262c8f64f0a96d53",
+        "packages/react-centrifugo/skills/centrifuge-provider/references/server-rendering.md": "42d1cfed951a7e356cd70585093509b11022c811253783f54f7fb737a1b38ca8",
         "packages/react-centrifugo/src/context/CentrifugeProvider.tsx": "d0700be121262bd2d269fe093f3050fd2ba3b9b407b533dcffc0954de6636080",
         "packages/react-centrifugo/src/context/RealtimeClientContext.ts": "d5e2b5c622f54438bdef92941398b440e588967a5a11bc37feea11e6de3835fe",
         "packages/react-centrifugo/src/hooks/internal/useRealtimeClient.ts": "f99d3c473f2109e5089d90cd3e7c740b0e70b335a47172ced0d534841474dac8",
         "packages/react-centrifugo/src/types/CentrifugeConfiguration.ts": "847322e76f554150332651a2f4a33a69a951511ac7ac27b552753a419a19b840",
         "packages/react-centrifugo/src/utils/createCentrifugoAdapter.ts": "3ac4117d33e246de940d26a2510390b9e60ffaadc38fc28a90b9feb3cf2934ef"
       },
-      "head": "211cc4dc2fcd15768c625197185f1002f262afc8",
+      "head": "4e8ac688e410342f58789534a56a926ea9ac9a26",
       "outcome": "updated",
-      "reason": "First batch: 6 skills authored and checked against the package sources",
+      "reason": "Restructured every skill around a Rules list of defaults, Wrong and Correct blocks for each HIGH mistake, runnable Completion checks, and reference files for server rendering and publish and RPC",
       "evidence": [
-        "Changed: docs/hooks.md at 211cc4dc2fcd15768c625197185f1002f262afc8"
+        "Changed: packages/react-centrifugo/skills/centrifuge-provider/SKILL.md, packages/react-centrifugo/skills/centrifuge-provider/references/server-rendering.md at 4e8ac688e410342f58789534a56a926ea9ac9a26"
       ]
     },
     "skill:packages/react-centrifugo/skills/connection-state/SKILL.md": {
-      "fingerprint": "4d5cd8209fc602e9b9390dfdf5e088dbcca84bcf1a9b5b6098815fc0aba56cca",
+      "fingerprint": "b2421c1168e73c742fa1fdb18bc2ec545ed4bd2d0e36e4e887d0fffeb2b5867f",
       "snapshot": {
-        "docs/error-handling.md": "e2ae9b94868016ece20ac6a1706add3bb2309efd0d31bf526bb3084b253bff09",
+        "docs/error-handling.md": "12850a2267f0cd9008a53be314ee8d2aa1314bc9375db04be1091340c3c606f8",
         "docs/hooks.md": "d7cbecb73d659d2a325e3a15e84acdb3aa801caebb003924df0413f5b79e629c",
         "docs/server-rendering.md": "dd7d350b98f799b4b1ad523b76f70abaaf174efe082861408e9c5b90c2c8515d",
-        "packages/react-centrifugo/skills/connection-state/SKILL.md": "d5c5e3f2c0431b35afcfa7eb5f42bcdeca443236fe6b3544b910ffd3ac14b664",
+        "packages/react-centrifugo/skills/connection-state/SKILL.md": "9b5cc21647571ab4dd111038b056accc29a3a7275352cdfe0ac9d662632ee70e",
         "packages/react-centrifugo/src/hooks/useCentrifuge.ts": "ed3056fa038d511bc085bb7f102358de5eebba6b9b66860d6e6b1cefdd7456ea",
         "packages/react-centrifugo/src/hooks/useClientEvent.ts": "0f2e140dd712ab7104fd81debac1586fdefab72fef8465657817b6099e2117dc",
         "packages/react-centrifugo/src/index.ts": "9d9b104bce8b4aa815cbee4fe7fdc8481112a31c0fc5f19b2f5b9860dbc8ed43"
       },
-      "head": "211cc4dc2fcd15768c625197185f1002f262afc8",
+      "head": "4e8ac688e410342f58789534a56a926ea9ac9a26",
       "outcome": "updated",
-      "reason": "First batch: 6 skills authored and checked against the package sources",
+      "reason": "Restructured every skill around a Rules list of defaults, Wrong and Correct blocks for each HIGH mistake, runnable Completion checks, and reference files for server rendering and publish and RPC",
       "evidence": [
-        "Changed: docs/hooks.md at 211cc4dc2fcd15768c625197185f1002f262afc8"
+        "Changed: docs/error-handling.md, packages/react-centrifugo/skills/connection-state/SKILL.md at 4e8ac688e410342f58789534a56a926ea9ac9a26"
       ]
     },
     "skill:packages/react-centrifugo/skills/presence-and-history/SKILL.md": {
-      "fingerprint": "f5e0ef5ce7c874f09955befe9a2e2ef8d680ded9e1e3c5778a2ab0e852f577d1",
+      "fingerprint": "93160312f7f0b5e6d00fdd04c1746b21c009ec3e241bb72520920f431a4be370",
       "snapshot": {
-        "docs/error-handling.md": "e2ae9b94868016ece20ac6a1706add3bb2309efd0d31bf526bb3084b253bff09",
+        "docs/error-handling.md": "12850a2267f0cd9008a53be314ee8d2aa1314bc9375db04be1091340c3c606f8",
         "docs/hooks.md": "d7cbecb73d659d2a325e3a15e84acdb3aa801caebb003924df0413f5b79e629c",
         "docs/index.md": "aea770886f844ebf35636f58499d1420d9ab5c137b7b07acfc6da6fd55c415c0",
-        "packages/react-centrifugo/skills/presence-and-history/SKILL.md": "6b4a85c2ea71b0f923dd627fce24a2e6ea761d5c23fedbcae3adcc04f1f176d7",
+        "packages/react-centrifugo/skills/presence-and-history/SKILL.md": "2ba5d17d4b38a4b8a14cd801833ff448964331f312aec376652c7b2e30626fed",
+        "packages/react-centrifugo/skills/presence-and-history/references/publish-and-rpc.md": "a059ac0c3e00447324078ed2eeb6f49bda53136b36a70297e851a9eed858322f",
         "packages/react-centrifugo/src/hooks/useCentrifuge.ts": "ed3056fa038d511bc085bb7f102358de5eebba6b9b66860d6e6b1cefdd7456ea",
         "packages/react-centrifugo/src/hooks/useSubscriptionEvent.ts": "c0b30958aa0dbe60439a7030e89c71a74173ddb639cc6d6a29b22659edf044a9",
         "packages/react-centrifugo/src/types/CentrifugeConfiguration.ts": "847322e76f554150332651a2f4a33a69a951511ac7ac27b552753a419a19b840"
       },
-      "head": "211cc4dc2fcd15768c625197185f1002f262afc8",
+      "head": "4e8ac688e410342f58789534a56a926ea9ac9a26",
       "outcome": "updated",
-      "reason": "First batch: 6 skills authored and checked against the package sources",
+      "reason": "Restructured every skill around a Rules list of defaults, Wrong and Correct blocks for each HIGH mistake, runnable Completion checks, and reference files for server rendering and publish and RPC",
       "evidence": [
-        "Changed: docs/hooks.md at 211cc4dc2fcd15768c625197185f1002f262afc8"
+        "Changed: docs/error-handling.md, packages/react-centrifugo/skills/presence-and-history/SKILL.md, packages/react-centrifugo/skills/presence-and-history/references/publish-and-rpc.md at 4e8ac688e410342f58789534a56a926ea9ac9a26"
       ]
     },
     "skill:packages/react-centrifugo/skills/realtime-authentication/SKILL.md": {
-      "fingerprint": "e7c56d4e449f2293b2c802efce440c8d1dbf5f20ae28b9ddf18b917fbea3f63e",
+      "fingerprint": "e6bc26b0230b2399220e5f1e38a0dd73083fd5a3ab021897d6893b507798f11a",
       "snapshot": {
         "docs/configuration.md": "b0be8b1ddfa9c9d5ebd54339c1a7dd43f42f13ba0b7d0833bc53f6c3bffb0e8f",
-        "docs/error-handling.md": "e2ae9b94868016ece20ac6a1706add3bb2309efd0d31bf526bb3084b253bff09",
-        "packages/react-centrifugo/skills/realtime-authentication/SKILL.md": "d33a008f772c9f03f8d28bb67dba093b16f0b30d03614c179685057d4481c8ca",
+        "docs/error-handling.md": "12850a2267f0cd9008a53be314ee8d2aa1314bc9375db04be1091340c3c606f8",
+        "packages/react-centrifugo/skills/realtime-authentication/SKILL.md": "2afe8710f96dd252d91de9d6071c8fdc15dc168ce01e989b17270c9aac39afe9",
         "packages/react-centrifugo/src/context/CentrifugeProvider.tsx": "d0700be121262bd2d269fe093f3050fd2ba3b9b407b533dcffc0954de6636080",
         "packages/react-centrifugo/src/types/CentrifugeConfiguration.ts": "847322e76f554150332651a2f4a33a69a951511ac7ac27b552753a419a19b840",
         "packages/react-centrifugo/src/utils/createCentrifugoAdapter.ts": "3ac4117d33e246de940d26a2510390b9e60ffaadc38fc28a90b9feb3cf2934ef"
       },
-      "head": "e954488fc004d20f51c7061ad569fbba46ce701c",
+      "head": "4e8ac688e410342f58789534a56a926ea9ac9a26",
       "outcome": "updated",
-      "reason": "First batch: 6 skills authored and checked against the package sources",
+      "reason": "Restructured every skill around a Rules list of defaults, Wrong and Correct blocks for each HIGH mistake, runnable Completion checks, and reference files for server rendering and publish and RPC",
       "evidence": [
-        "Changed: packages/react-centrifugo/skills/realtime-authentication/SKILL.md at e954488fc004d20f51c7061ad569fbba46ce701c"
+        "Changed: docs/error-handling.md, packages/react-centrifugo/skills/realtime-authentication/SKILL.md at 4e8ac688e410342f58789534a56a926ea9ac9a26"
       ]
     },
     "skill:packages/react-centrifugo/skills/subscribe-to-channels/SKILL.md": {
-      "fingerprint": "71341fe69f702b410ae19adaa6792eabc3098a40bcdc904ee43416870d7c5b49",
+      "fingerprint": "af6568f96ad819f115902551cc2e14accc8047e414dba5d7d8c1e020ddb2238b",
       "snapshot": {
-        "docs/error-handling.md": "e2ae9b94868016ece20ac6a1706add3bb2309efd0d31bf526bb3084b253bff09",
+        "docs/error-handling.md": "12850a2267f0cd9008a53be314ee8d2aa1314bc9375db04be1091340c3c606f8",
         "docs/getting-started.md": "b8dadfe158bf8cd722698119bad5a9dfe186353a5a41a788b20edba205ed8e46",
         "docs/hooks.md": "d7cbecb73d659d2a325e3a15e84acdb3aa801caebb003924df0413f5b79e629c",
-        "packages/react-centrifugo/skills/subscribe-to-channels/SKILL.md": "5e16446fcf0075058537282443e2198cb533f9609522999ba69404339b0be6bf",
+        "packages/react-centrifugo/skills/subscribe-to-channels/SKILL.md": "1baac1a250f339eb2ef95e8227669f88ba0c5ee6f5938a0462dc8a9c9bec1d16",
         "packages/react-centrifugo/src/hooks/hooks.test.tsx": "bd0410cb2721e5b4dc8476cdc7014154e141d64a991569a648d403296de9276a",
         "packages/react-centrifugo/src/hooks/internal/useNativeChannel.ts": "0088159b691593c5313b7f3e07550ce73a8b305f935b1bf4c8bf39228af2f01e",
         "packages/react-centrifugo/src/hooks/useSubscriptionEvent.ts": "c0b30958aa0dbe60439a7030e89c71a74173ddb639cc6d6a29b22659edf044a9",
         "packages/react-centrifugo/src/index.ts": "9d9b104bce8b4aa815cbee4fe7fdc8481112a31c0fc5f19b2f5b9860dbc8ed43"
       },
-      "head": "211cc4dc2fcd15768c625197185f1002f262afc8",
+      "head": "4e8ac688e410342f58789534a56a926ea9ac9a26",
       "outcome": "updated",
-      "reason": "First batch: 6 skills authored and checked against the package sources",
+      "reason": "Restructured every skill around a Rules list of defaults, Wrong and Correct blocks for each HIGH mistake, runnable Completion checks, and reference files for server rendering and publish and RPC",
       "evidence": [
-        "Changed: docs/hooks.md at 211cc4dc2fcd15768c625197185f1002f262afc8"
+        "Changed: docs/error-handling.md, packages/react-centrifugo/skills/subscribe-to-channels/SKILL.md at 4e8ac688e410342f58789534a56a926ea9ac9a26"
       ]
     },
     "skill:packages/react-centrifugo/skills/typed-events/SKILL.md": {
-      "fingerprint": "162033062baf617ac5a867bdd28b025c62c199bced9952aafd3d4acaf63a7ec4",
+      "fingerprint": "2f6ef68412fd3699a52107ca16a100734cd171279890ee9e7bfe11de902cfdd6",
       "snapshot": {
         "docs/codegen.md": "9cf26f997e5409e220f6da7b72f465ec7b37ffeab0daabf20c99db44518b9f86",
         "docs/getting-started.md": "b8dadfe158bf8cd722698119bad5a9dfe186353a5a41a788b20edba205ed8e46",
         "docs/typed-events.md": "1b1f4379b5f01ebd6e613fdd8db406577fd6861cfb169657c3164aca9937ca0d",
         "examples/react/realtime.config.json": "6ecc0cabf8bd840f3faf621b35139407551162baa37a2818a310564b0e4cd459",
-        "packages/react-centrifugo/skills/typed-events/SKILL.md": "93b21004b5b17626397c8e03d8f3e0b494aa5b7ecc42b54a4340a24e59df85da",
+        "packages/react-centrifugo/skills/typed-events/SKILL.md": "6dbf3101b416973bd7698b7a7de75fad5ea55b0659eb4d86b09ac67a60d21e1d",
         "packages/react-centrifugo/src/hooks/hooks.test.tsx": "bd0410cb2721e5b4dc8476cdc7014154e141d64a991569a648d403296de9276a",
         "packages/react-centrifugo/src/index.ts": "9d9b104bce8b4aa815cbee4fe7fdc8481112a31c0fc5f19b2f5b9860dbc8ed43"
       },
-      "head": "e954488fc004d20f51c7061ad569fbba46ce701c",
+      "head": "4e8ac688e410342f58789534a56a926ea9ac9a26",
       "outcome": "updated",
-      "reason": "First batch: 6 skills authored and checked against the package sources",
+      "reason": "Restructured every skill around a Rules list of defaults, Wrong and Correct blocks for each HIGH mistake, runnable Completion checks, and reference files for server rendering and publish and RPC",
       "evidence": [
-        "Changed: packages/react-centrifugo/skills/typed-events/SKILL.md at e954488fc004d20f51c7061ad569fbba46ce701c"
+        "Changed: packages/react-centrifugo/skills/typed-events/SKILL.md at 4e8ac688e410342f58789534a56a926ea9ac9a26"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "9aba499afbe4a9d4cc423971cc96d4810084a7b87661f37f82cdad2fe2d4aba6",
+      "fingerprint": "dad267698267c14e0911aef90699cb3d39b5883b91339f34f2306bb02b04f389",
       "snapshot": {
         "_artifacts/domain_map.yaml": "747d834b33d43c785a14bd831626e0b7e25da085bbb01f9f907bc15191c04471",
         "_artifacts/skill_spec.md": "96225262af2592433ac1a89a02a3d65f8e9c8d1d733601d1548afbd2d607060f",
-        "_artifacts/skill_tree.yaml": "8b1571c7c0902f1ba5b17926164204656cc022b3711ed085f7e0e68d79f4b629",
+        "_artifacts/skill_tree.yaml": "fa25318e11f29c2daad07ec38eed680340d5842e6cb78bb92da0d2986698306b",
         "docs/codegen.md": "9cf26f997e5409e220f6da7b72f465ec7b37ffeab0daabf20c99db44518b9f86",
         "docs/configuration.md": "b0be8b1ddfa9c9d5ebd54339c1a7dd43f42f13ba0b7d0833bc53f6c3bffb0e8f",
         "docs/devtools.md": "1a9f161de48c6d5827743adf3685b2c4b1c7f4109e87b6708eaa7e803ecd8caf",
-        "docs/error-handling.md": "e2ae9b94868016ece20ac6a1706add3bb2309efd0d31bf526bb3084b253bff09",
+        "docs/error-handling.md": "12850a2267f0cd9008a53be314ee8d2aa1314bc9375db04be1091340c3c606f8",
         "docs/getting-started.md": "b8dadfe158bf8cd722698119bad5a9dfe186353a5a41a788b20edba205ed8e46",
         "docs/hooks.md": "d7cbecb73d659d2a325e3a15e84acdb3aa801caebb003924df0413f5b79e629c",
         "docs/index.md": "aea770886f844ebf35636f58499d1420d9ab5c137b7b07acfc6da6fd55c415c0",
         "docs/server-rendering.md": "dd7d350b98f799b4b1ad523b76f70abaaf174efe082861408e9c5b90c2c8515d",
         "docs/typed-events.md": "1b1f4379b5f01ebd6e613fdd8db406577fd6861cfb169657c3164aca9937ca0d",
         "examples/react/realtime.config.json": "6ecc0cabf8bd840f3faf621b35139407551162baa37a2818a310564b0e4cd459",
-        "packages/react-centrifugo/skills/centrifuge-provider/SKILL.md": "00388a4809503ab104a3f60852b76a6a553d205832bbb81ff875c08974765547",
-        "packages/react-centrifugo/skills/connection-state/SKILL.md": "d5c5e3f2c0431b35afcfa7eb5f42bcdeca443236fe6b3544b910ffd3ac14b664",
-        "packages/react-centrifugo/skills/presence-and-history/SKILL.md": "6b4a85c2ea71b0f923dd627fce24a2e6ea761d5c23fedbcae3adcc04f1f176d7",
-        "packages/react-centrifugo/skills/realtime-authentication/SKILL.md": "d33a008f772c9f03f8d28bb67dba093b16f0b30d03614c179685057d4481c8ca",
-        "packages/react-centrifugo/skills/subscribe-to-channels/SKILL.md": "5e16446fcf0075058537282443e2198cb533f9609522999ba69404339b0be6bf",
-        "packages/react-centrifugo/skills/typed-events/SKILL.md": "93b21004b5b17626397c8e03d8f3e0b494aa5b7ecc42b54a4340a24e59df85da",
+        "packages/react-centrifugo/skills/centrifuge-provider/SKILL.md": "60303726ab5ff27b57233d36b53870dc8f22fb8990596249262c8f64f0a96d53",
+        "packages/react-centrifugo/skills/centrifuge-provider/references/server-rendering.md": "42d1cfed951a7e356cd70585093509b11022c811253783f54f7fb737a1b38ca8",
+        "packages/react-centrifugo/skills/connection-state/SKILL.md": "9b5cc21647571ab4dd111038b056accc29a3a7275352cdfe0ac9d662632ee70e",
+        "packages/react-centrifugo/skills/presence-and-history/SKILL.md": "2ba5d17d4b38a4b8a14cd801833ff448964331f312aec376652c7b2e30626fed",
+        "packages/react-centrifugo/skills/presence-and-history/references/publish-and-rpc.md": "a059ac0c3e00447324078ed2eeb6f49bda53136b36a70297e851a9eed858322f",
+        "packages/react-centrifugo/skills/realtime-authentication/SKILL.md": "2afe8710f96dd252d91de9d6071c8fdc15dc168ce01e989b17270c9aac39afe9",
+        "packages/react-centrifugo/skills/subscribe-to-channels/SKILL.md": "1baac1a250f339eb2ef95e8227669f88ba0c5ee6f5938a0462dc8a9c9bec1d16",
+        "packages/react-centrifugo/skills/typed-events/SKILL.md": "6dbf3101b416973bd7698b7a7de75fad5ea55b0659eb4d86b09ac67a60d21e1d",
         "packages/react-centrifugo/src/context/CentrifugeProvider.tsx": "d0700be121262bd2d269fe093f3050fd2ba3b9b407b533dcffc0954de6636080",
         "packages/react-centrifugo/src/context/RealtimeClientContext.ts": "d5e2b5c622f54438bdef92941398b440e588967a5a11bc37feea11e6de3835fe",
         "packages/react-centrifugo/src/hooks/hooks.test.tsx": "bd0410cb2721e5b4dc8476cdc7014154e141d64a991569a648d403296de9276a",
@@ -148,11 +152,11 @@
         "packages/react-centrifugo/src/types/CentrifugeConfiguration.ts": "847322e76f554150332651a2f4a33a69a951511ac7ac27b552753a419a19b840",
         "packages/react-centrifugo/src/utils/createCentrifugoAdapter.ts": "3ac4117d33e246de940d26a2510390b9e60ffaadc38fc28a90b9feb3cf2934ef"
       },
-      "head": "1f19218f5765f4fa09a87453dcde7daf30139fd5",
+      "head": "4e8ac688e410342f58789534a56a926ea9ac9a26",
       "outcome": "updated",
-      "reason": "Removed the gap docs/hooks.md now closes",
+      "reason": "Restructured every skill around a Rules list of defaults, Wrong and Correct blocks for each HIGH mistake, runnable Completion checks, and reference files for server rendering and publish and RPC",
       "evidence": [
-        "Changed: _artifacts/domain_map.yaml at 1f19218f5765f4fa09a87453dcde7daf30139fd5"
+        "Changed: _artifacts/skill_tree.yaml, docs/error-handling.md, packages/react-centrifugo/skills/centrifuge-provider/SKILL.md, packages/react-centrifugo/skills/centrifuge-provider/references/server-rendering.md, packages/react-centrifugo/skills/connection-state/SKILL.md, packages/react-centrifugo/skills/presence-and-history/SKILL.md, packages/react-centrifugo/skills/presence-and-history/references/publish-and-rpc.md, packages/react-centrifugo/skills/realtime-authentication/SKILL.md, packages/react-centrifugo/skills/subscribe-to-channels/SKILL.md, packages/react-centrifugo/skills/typed-events/SKILL.md at 4e8ac688e410342f58789534a56a926ea9ac9a26"
       ]
     },
     "source:CONTRIBUTING.md": {
