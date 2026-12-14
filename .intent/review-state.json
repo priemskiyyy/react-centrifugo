@@ -212,15 +212,15 @@
       "evidence": ["pnpm verify:snippets runs in pnpm check after lint:skills"]
     },
     "source:.github/workflows/docs.test.yml": {
-      "fingerprint": "928b6e8e9e678767bdffab8c807ac261d226bbf0ad2b044515bd320295cb49ba",
+      "fingerprint": "b45b3cc0dce2b292a1734094531a37ceb24b32323a62571eb21e01c2c1335a7a",
       "snapshot": {
-        ".github/workflows/docs.test.yml": "e85d39e7b71b22b9699bafcf880fd82d68a0395c8192612bb115a2c1d63d66e7"
+        ".github/workflows/docs.test.yml": "54b1e0c5000d665d8d0bff5ec990b27c8ac14e56d42e98001cd6d59d5aa5aeda"
       },
-      "head": "1c82c5d281c6cbf46b40a3d5c4bb8afd9d5332a4",
+      "head": "920038208f84c4981187eb3ef5c8e2bce4df7cc2",
       "outcome": "no-change",
-      "reason": "CI now builds the packages and runs verify:snippets; no skill guidance changed",
+      "reason": "CI trigger only: the docs workflow also runs on pushes to main",
       "evidence": [
-        "Changed: .github/workflows/docs.test.yml at 1c82c5d281c6cbf46b40a3d5c4bb8afd9d5332a4"
+        "Changed: .github/workflows/docs.test.yml at 920038208f84c4981187eb3ef5c8e2bce4df7cc2"
       ]
     }
   }
