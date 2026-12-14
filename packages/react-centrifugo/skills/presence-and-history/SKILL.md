@@ -114,6 +114,8 @@ export const RoomState = ({ room }: RoomStateProps) => {
 
 Load one presence snapshot per subscription and patch it with join and leave events.
 
+<!-- snippet: check -->
+
 ```tsx no-check
 import {
   queryOptions,
@@ -182,6 +184,8 @@ export const OnlineUsers = ({ room }: OnlineUsersProps) => {
 ### Load history, and again when recovery fails
 
 Load a page of history once the room is subscribed, and reload it whenever the stream may have a gap.
+
+<!-- snippet: check -->
 
 ```tsx no-check
 import { skipToken, useQuery, useQueryClient } from "@tanstack/react-query";

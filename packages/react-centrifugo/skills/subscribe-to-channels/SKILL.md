@@ -119,6 +119,8 @@ A disabled consumer releases its share of the subscription.
 
 Use the second argument when you need the offset, the tags or the author.
 
+<!-- snippet: check -->
+
 ```tsx no-check
 import { useChannel } from "react-centrifugo";
 
@@ -399,6 +401,8 @@ useChannel("orders:updates", (_data, publication) => {
 ```
 
 Correct:
+
+<!-- snippet: check -->
 
 ```tsx no-check
 import { useChannel } from "react-centrifugo";

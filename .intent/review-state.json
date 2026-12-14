@@ -3,12 +3,12 @@
   "baseline": "e954488fc004d20f51c7061ad569fbba46ce701c",
   "items": {
     "skill:packages/react-centrifugo/skills/centrifuge-provider/SKILL.md": {
-      "fingerprint": "0b7c0052a67185b97c7200aa017622e7f6fa60cca342e691e94209584c48dc83",
+      "fingerprint": "1cf5367a980736958bea6f0581d611a834761cfacfa49df0ed34acc50f048be9",
       "snapshot": {
-        "docs/configuration.md": "b0be8b1ddfa9c9d5ebd54339c1a7dd43f42f13ba0b7d0833bc53f6c3bffb0e8f",
+        "docs/configuration.md": "b9d85ee41440adbac9cf5156193b0a6b5afa4993fdf873b52ead483adc842f11",
         "docs/devtools.md": "1a9f161de48c6d5827743adf3685b2c4b1c7f4109e87b6708eaa7e803ecd8caf",
-        "docs/getting-started.md": "b8dadfe158bf8cd722698119bad5a9dfe186353a5a41a788b20edba205ed8e46",
-        "docs/hooks.md": "d7cbecb73d659d2a325e3a15e84acdb3aa801caebb003924df0413f5b79e629c",
+        "docs/getting-started.md": "18ecd0c979f69cf1796596850d1f9965f4380615467790443f991fcdfbf1d8a3",
+        "docs/hooks.md": "b04c236c71df4c9ed1f6932a439e9d611a39cee9040069ea202775dcfa024377",
         "docs/server-rendering.md": "dd7d350b98f799b4b1ad523b76f70abaaf174efe082861408e9c5b90c2c8515d",
         "packages/react-centrifugo/skills/centrifuge-provider/SKILL.md": "0b4cdbf1a15a363205ba5173ef6f767c8e346b15333261da0f949bd9b8714784",
         "packages/react-centrifugo/skills/centrifuge-provider/references/server-rendering.md": "42d1cfed951a7e356cd70585093509b11022c811253783f54f7fb737a1b38ca8",
@@ -18,128 +18,128 @@
         "packages/react-centrifugo/src/types/CentrifugeConfiguration.ts": "847322e76f554150332651a2f4a33a69a951511ac7ac27b552753a419a19b840",
         "packages/react-centrifugo/src/utils/createCentrifugoAdapter.ts": "3ac4117d33e246de940d26a2510390b9e60ffaadc38fc28a90b9feb3cf2934ef"
       },
-      "head": "f50dc731492decd3ab07fc07cc890c766c185c34",
-      "outcome": "updated",
-      "reason": "Type-checked the wrong patterns, the client registration and the TanStack Query examples; handled every channel state, ignored released subscriptions in the refusal notice, and moved it to a reference",
+      "head": "68386927c1d515b7b3d980d097dcd1c683f0929d",
+      "outcome": "no-change",
+      "reason": "The docs examples gained their imports and no-check on signature and JSX fragments so verify-snippets compiles them; the API they describe did not change",
       "evidence": [
-        "Changed: packages/react-centrifugo/skills/centrifuge-provider/SKILL.md at f50dc731492decd3ab07fc07cc890c766c185c34"
+        "git diff docs: only imports, fence markers and the Events import path"
       ]
     },
     "skill:packages/react-centrifugo/skills/connection-state/SKILL.md": {
-      "fingerprint": "2766d338928e5940cd5c6a7104885c7e8f837da9ce48c4c8fdf5ff10afbab830",
+      "fingerprint": "ac163e431f3a4f04f011c3ae7e73d88111f07c1fa546d804b75f4cb967f26451",
       "snapshot": {
-        "docs/error-handling.md": "12850a2267f0cd9008a53be314ee8d2aa1314bc9375db04be1091340c3c606f8",
-        "docs/hooks.md": "d7cbecb73d659d2a325e3a15e84acdb3aa801caebb003924df0413f5b79e629c",
+        "docs/error-handling.md": "93665bfa26a339fd13f018f176ecca74ae97e2fc18fbf939a388b371d9ff62b4",
+        "docs/hooks.md": "b04c236c71df4c9ed1f6932a439e9d611a39cee9040069ea202775dcfa024377",
         "docs/server-rendering.md": "dd7d350b98f799b4b1ad523b76f70abaaf174efe082861408e9c5b90c2c8515d",
         "packages/react-centrifugo/skills/connection-state/SKILL.md": "d874bbfb2e453f6500b5c2c6cb2160368573f05fe34b62661c25b49b25328fcd",
         "packages/react-centrifugo/src/hooks/useCentrifuge.ts": "ed3056fa038d511bc085bb7f102358de5eebba6b9b66860d6e6b1cefdd7456ea",
         "packages/react-centrifugo/src/hooks/useClientEvent.ts": "0f2e140dd712ab7104fd81debac1586fdefab72fef8465657817b6099e2117dc",
         "packages/react-centrifugo/src/index.ts": "9d9b104bce8b4aa815cbee4fe7fdc8481112a31c0fc5f19b2f5b9860dbc8ed43"
       },
-      "head": "f50dc731492decd3ab07fc07cc890c766c185c34",
-      "outcome": "updated",
-      "reason": "Type-checked the wrong patterns, the client registration and the TanStack Query examples; handled every channel state, ignored released subscriptions in the refusal notice, and moved it to a reference",
+      "head": "68386927c1d515b7b3d980d097dcd1c683f0929d",
+      "outcome": "no-change",
+      "reason": "The docs examples gained their imports and no-check on signature and JSX fragments so verify-snippets compiles them; the API they describe did not change",
       "evidence": [
-        "Changed: packages/react-centrifugo/skills/connection-state/SKILL.md at f50dc731492decd3ab07fc07cc890c766c185c34"
+        "git diff docs: only imports, fence markers and the Events import path"
       ]
     },
     "skill:packages/react-centrifugo/skills/presence-and-history/SKILL.md": {
-      "fingerprint": "3665c9cd1fb9d1415be69ae44d92f4f0ca3775f4e0a338f286c860e09cfc5198",
+      "fingerprint": "c71631d48769f79ea05a5f78958a9198926bf8b96178c027128292f73f3458eb",
       "snapshot": {
-        "docs/error-handling.md": "12850a2267f0cd9008a53be314ee8d2aa1314bc9375db04be1091340c3c606f8",
-        "docs/hooks.md": "d7cbecb73d659d2a325e3a15e84acdb3aa801caebb003924df0413f5b79e629c",
+        "docs/error-handling.md": "93665bfa26a339fd13f018f176ecca74ae97e2fc18fbf939a388b371d9ff62b4",
+        "docs/hooks.md": "b04c236c71df4c9ed1f6932a439e9d611a39cee9040069ea202775dcfa024377",
         "docs/index.md": "aea770886f844ebf35636f58499d1420d9ab5c137b7b07acfc6da6fd55c415c0",
-        "packages/react-centrifugo/skills/presence-and-history/SKILL.md": "5990ecc8fa793d553a8d3d8e9d95ea943a4fbdaa798022f9803c1a97d94adb3d",
+        "packages/react-centrifugo/skills/presence-and-history/SKILL.md": "ab5592145742b80484cb8d4ce449804d174caf8ffaaedefc6d2b260565fec6a9",
         "packages/react-centrifugo/skills/presence-and-history/references/publish-and-rpc.md": "a059ac0c3e00447324078ed2eeb6f49bda53136b36a70297e851a9eed858322f",
         "packages/react-centrifugo/src/hooks/useCentrifuge.ts": "ed3056fa038d511bc085bb7f102358de5eebba6b9b66860d6e6b1cefdd7456ea",
         "packages/react-centrifugo/src/hooks/useSubscriptionEvent.ts": "c0b30958aa0dbe60439a7030e89c71a74173ddb639cc6d6a29b22659edf044a9",
         "packages/react-centrifugo/src/types/CentrifugeConfiguration.ts": "847322e76f554150332651a2f4a33a69a951511ac7ac27b552753a419a19b840"
       },
-      "head": "f50dc731492decd3ab07fc07cc890c766c185c34",
+      "head": "68386927c1d515b7b3d980d097dcd1c683f0929d",
       "outcome": "updated",
-      "reason": "Type-checked the wrong patterns, the client registration and the TanStack Query examples; handled every channel state, ignored released subscriptions in the refusal notice, and moved it to a reference",
+      "reason": "Marked the whole examples Intent cannot type with a snippet check comment, so verify-snippets compiles them against the built package",
       "evidence": [
-        "Changed: packages/react-centrifugo/skills/presence-and-history/SKILL.md at f50dc731492decd3ab07fc07cc890c766c185c34"
+        "pnpm verify:snippets compiles 110 snippets; intent maintainer validate passes"
       ]
     },
     "skill:packages/react-centrifugo/skills/realtime-authentication/SKILL.md": {
-      "fingerprint": "2db00db481fa23e04e1d917e141ff962a120676eca6ffe9f815c33a4f5fc5a82",
+      "fingerprint": "bb7557cbcc5b217be07350f5f2c1b086cf5c754bcdbb427e291f7ed48963e4ae",
       "snapshot": {
-        "docs/configuration.md": "b0be8b1ddfa9c9d5ebd54339c1a7dd43f42f13ba0b7d0833bc53f6c3bffb0e8f",
-        "docs/error-handling.md": "12850a2267f0cd9008a53be314ee8d2aa1314bc9375db04be1091340c3c606f8",
+        "docs/configuration.md": "b9d85ee41440adbac9cf5156193b0a6b5afa4993fdf873b52ead483adc842f11",
+        "docs/error-handling.md": "93665bfa26a339fd13f018f176ecca74ae97e2fc18fbf939a388b371d9ff62b4",
         "packages/react-centrifugo/skills/realtime-authentication/SKILL.md": "5d382e5548c7f6aaf3313e8d70d31da2cd556c6b87a53a59f28fa0ce70718a91",
         "packages/react-centrifugo/src/context/CentrifugeProvider.tsx": "d0700be121262bd2d269fe093f3050fd2ba3b9b407b533dcffc0954de6636080",
         "packages/react-centrifugo/src/types/CentrifugeConfiguration.ts": "847322e76f554150332651a2f4a33a69a951511ac7ac27b552753a419a19b840",
         "packages/react-centrifugo/src/utils/createCentrifugoAdapter.ts": "3ac4117d33e246de940d26a2510390b9e60ffaadc38fc28a90b9feb3cf2934ef"
       },
-      "head": "f50dc731492decd3ab07fc07cc890c766c185c34",
-      "outcome": "updated",
-      "reason": "Type-checked the wrong patterns, the client registration and the TanStack Query examples; handled every channel state, ignored released subscriptions in the refusal notice, and moved it to a reference",
+      "head": "68386927c1d515b7b3d980d097dcd1c683f0929d",
+      "outcome": "no-change",
+      "reason": "The docs examples gained their imports and no-check on signature and JSX fragments so verify-snippets compiles them; the API they describe did not change",
       "evidence": [
-        "Changed: packages/react-centrifugo/skills/realtime-authentication/SKILL.md at f50dc731492decd3ab07fc07cc890c766c185c34"
+        "git diff docs: only imports, fence markers and the Events import path"
       ]
     },
     "skill:packages/react-centrifugo/skills/subscribe-to-channels/SKILL.md": {
-      "fingerprint": "208451c35039b706ee98c13411475b907311c2ff3a474f5a787a6c63d2e614a4",
+      "fingerprint": "3b9b8b930118a126b50299b30abef394863f469b6b4a6a11397da3f67ca9e63c",
       "snapshot": {
-        "docs/error-handling.md": "12850a2267f0cd9008a53be314ee8d2aa1314bc9375db04be1091340c3c606f8",
-        "docs/getting-started.md": "b8dadfe158bf8cd722698119bad5a9dfe186353a5a41a788b20edba205ed8e46",
-        "docs/hooks.md": "d7cbecb73d659d2a325e3a15e84acdb3aa801caebb003924df0413f5b79e629c",
-        "packages/react-centrifugo/skills/subscribe-to-channels/SKILL.md": "941b06c23c236bbb9fe70baf9b9a64c576662036ae32831311cee10cc3e1523f",
+        "docs/error-handling.md": "93665bfa26a339fd13f018f176ecca74ae97e2fc18fbf939a388b371d9ff62b4",
+        "docs/getting-started.md": "18ecd0c979f69cf1796596850d1f9965f4380615467790443f991fcdfbf1d8a3",
+        "docs/hooks.md": "b04c236c71df4c9ed1f6932a439e9d611a39cee9040069ea202775dcfa024377",
+        "packages/react-centrifugo/skills/subscribe-to-channels/SKILL.md": "0f4f43c029a11436b9e17b1f982fdac51d1dcd6f931b5b0236187c06da74454e",
         "packages/react-centrifugo/skills/subscribe-to-channels/references/subscription-events.md": "931958df0813eac4db25c7327497affa90acd5e77afb5d92936da31a5139a924",
         "packages/react-centrifugo/src/hooks/hooks.test.tsx": "bd0410cb2721e5b4dc8476cdc7014154e141d64a991569a648d403296de9276a",
         "packages/react-centrifugo/src/hooks/internal/useNativeChannel.ts": "0088159b691593c5313b7f3e07550ce73a8b305f935b1bf4c8bf39228af2f01e",
         "packages/react-centrifugo/src/hooks/useSubscriptionEvent.ts": "c0b30958aa0dbe60439a7030e89c71a74173ddb639cc6d6a29b22659edf044a9",
         "packages/react-centrifugo/src/index.ts": "9d9b104bce8b4aa815cbee4fe7fdc8481112a31c0fc5f19b2f5b9860dbc8ed43"
       },
-      "head": "f50dc731492decd3ab07fc07cc890c766c185c34",
+      "head": "68386927c1d515b7b3d980d097dcd1c683f0929d",
       "outcome": "updated",
-      "reason": "Type-checked the wrong patterns, the client registration and the TanStack Query examples; handled every channel state, ignored released subscriptions in the refusal notice, and moved it to a reference",
+      "reason": "Marked the whole examples Intent cannot type with a snippet check comment, so verify-snippets compiles them against the built package",
       "evidence": [
-        "Changed: packages/react-centrifugo/skills/subscribe-to-channels/SKILL.md, packages/react-centrifugo/skills/subscribe-to-channels/references/subscription-events.md at f50dc731492decd3ab07fc07cc890c766c185c34"
+        "pnpm verify:snippets compiles 110 snippets; intent maintainer validate passes"
       ]
     },
     "skill:packages/react-centrifugo/skills/typed-events/SKILL.md": {
-      "fingerprint": "7c4f728dd1ccd1c040e1451062902b448df705f877d5e15e2a281dd39cea07b9",
+      "fingerprint": "b6e73a9f2320db2d7b9157250ec2c5d53955e56b948e7acf1ec13b97831ee3f6",
       "snapshot": {
-        "docs/codegen.md": "9cf26f997e5409e220f6da7b72f465ec7b37ffeab0daabf20c99db44518b9f86",
-        "docs/getting-started.md": "b8dadfe158bf8cd722698119bad5a9dfe186353a5a41a788b20edba205ed8e46",
-        "docs/typed-events.md": "1b1f4379b5f01ebd6e613fdd8db406577fd6861cfb169657c3164aca9937ca0d",
+        "docs/codegen.md": "a1fcb2bb5f6b516f952287ae9e4c350383440d7805aea45a6d8955abb1aade88",
+        "docs/getting-started.md": "18ecd0c979f69cf1796596850d1f9965f4380615467790443f991fcdfbf1d8a3",
+        "docs/typed-events.md": "67193af215d59dc36f83f18210ed4b486f8f25e2c7f1b81e73b2809663547e2a",
         "examples/react/realtime.config.json": "6ecc0cabf8bd840f3faf621b35139407551162baa37a2818a310564b0e4cd459",
         "packages/react-centrifugo/skills/typed-events/SKILL.md": "1fc0d907b1708e075dbe5f99b7810edfbcdcc8ec3bc263df7ee1dd6b20ee1fce",
         "packages/react-centrifugo/src/hooks/hooks.test.tsx": "bd0410cb2721e5b4dc8476cdc7014154e141d64a991569a648d403296de9276a",
         "packages/react-centrifugo/src/index.ts": "9d9b104bce8b4aa815cbee4fe7fdc8481112a31c0fc5f19b2f5b9860dbc8ed43"
       },
-      "head": "f50dc731492decd3ab07fc07cc890c766c185c34",
-      "outcome": "updated",
-      "reason": "Type-checked the wrong patterns, the client registration and the TanStack Query examples; handled every channel state, ignored released subscriptions in the refusal notice, and moved it to a reference",
+      "head": "68386927c1d515b7b3d980d097dcd1c683f0929d",
+      "outcome": "no-change",
+      "reason": "The docs examples gained their imports and no-check on signature and JSX fragments so verify-snippets compiles them; the API they describe did not change",
       "evidence": [
-        "Changed: packages/react-centrifugo/skills/typed-events/SKILL.md at f50dc731492decd3ab07fc07cc890c766c185c34"
+        "git diff docs: only imports, fence markers and the Events import path"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "92dd5569ca3730a0ddb6ffe845338378964ac1fdd350efedc9bef7f160650a1b",
+      "fingerprint": "3fadb9bc2569658a53944d2b718e100c2c302999b4cdbefbf73c5bba86c06e8d",
       "snapshot": {
         "_artifacts/domain_map.yaml": "747d834b33d43c785a14bd831626e0b7e25da085bbb01f9f907bc15191c04471",
         "_artifacts/skill_spec.md": "96225262af2592433ac1a89a02a3d65f8e9c8d1d733601d1548afbd2d607060f",
         "_artifacts/skill_tree.yaml": "2e07922dc603a251022de937d605c73cd6f8b3e77ee4695dc9b461848a0cc89f",
-        "docs/codegen.md": "9cf26f997e5409e220f6da7b72f465ec7b37ffeab0daabf20c99db44518b9f86",
-        "docs/configuration.md": "b0be8b1ddfa9c9d5ebd54339c1a7dd43f42f13ba0b7d0833bc53f6c3bffb0e8f",
+        "docs/codegen.md": "a1fcb2bb5f6b516f952287ae9e4c350383440d7805aea45a6d8955abb1aade88",
+        "docs/configuration.md": "b9d85ee41440adbac9cf5156193b0a6b5afa4993fdf873b52ead483adc842f11",
         "docs/devtools.md": "1a9f161de48c6d5827743adf3685b2c4b1c7f4109e87b6708eaa7e803ecd8caf",
-        "docs/error-handling.md": "12850a2267f0cd9008a53be314ee8d2aa1314bc9375db04be1091340c3c606f8",
-        "docs/getting-started.md": "b8dadfe158bf8cd722698119bad5a9dfe186353a5a41a788b20edba205ed8e46",
-        "docs/hooks.md": "d7cbecb73d659d2a325e3a15e84acdb3aa801caebb003924df0413f5b79e629c",
+        "docs/error-handling.md": "93665bfa26a339fd13f018f176ecca74ae97e2fc18fbf939a388b371d9ff62b4",
+        "docs/getting-started.md": "18ecd0c979f69cf1796596850d1f9965f4380615467790443f991fcdfbf1d8a3",
+        "docs/hooks.md": "b04c236c71df4c9ed1f6932a439e9d611a39cee9040069ea202775dcfa024377",
         "docs/index.md": "aea770886f844ebf35636f58499d1420d9ab5c137b7b07acfc6da6fd55c415c0",
         "docs/server-rendering.md": "dd7d350b98f799b4b1ad523b76f70abaaf174efe082861408e9c5b90c2c8515d",
-        "docs/typed-events.md": "1b1f4379b5f01ebd6e613fdd8db406577fd6861cfb169657c3164aca9937ca0d",
+        "docs/typed-events.md": "67193af215d59dc36f83f18210ed4b486f8f25e2c7f1b81e73b2809663547e2a",
         "examples/react/realtime.config.json": "6ecc0cabf8bd840f3faf621b35139407551162baa37a2818a310564b0e4cd459",
         "packages/react-centrifugo/skills/centrifuge-provider/SKILL.md": "0b4cdbf1a15a363205ba5173ef6f767c8e346b15333261da0f949bd9b8714784",
         "packages/react-centrifugo/skills/centrifuge-provider/references/server-rendering.md": "42d1cfed951a7e356cd70585093509b11022c811253783f54f7fb737a1b38ca8",
         "packages/react-centrifugo/skills/connection-state/SKILL.md": "d874bbfb2e453f6500b5c2c6cb2160368573f05fe34b62661c25b49b25328fcd",
-        "packages/react-centrifugo/skills/presence-and-history/SKILL.md": "5990ecc8fa793d553a8d3d8e9d95ea943a4fbdaa798022f9803c1a97d94adb3d",
+        "packages/react-centrifugo/skills/presence-and-history/SKILL.md": "ab5592145742b80484cb8d4ce449804d174caf8ffaaedefc6d2b260565fec6a9",
         "packages/react-centrifugo/skills/presence-and-history/references/publish-and-rpc.md": "a059ac0c3e00447324078ed2eeb6f49bda53136b36a70297e851a9eed858322f",
         "packages/react-centrifugo/skills/realtime-authentication/SKILL.md": "5d382e5548c7f6aaf3313e8d70d31da2cd556c6b87a53a59f28fa0ce70718a91",
-        "packages/react-centrifugo/skills/subscribe-to-channels/SKILL.md": "941b06c23c236bbb9fe70baf9b9a64c576662036ae32831311cee10cc3e1523f",
+        "packages/react-centrifugo/skills/subscribe-to-channels/SKILL.md": "0f4f43c029a11436b9e17b1f982fdac51d1dcd6f931b5b0236187c06da74454e",
         "packages/react-centrifugo/skills/subscribe-to-channels/references/subscription-events.md": "931958df0813eac4db25c7327497affa90acd5e77afb5d92936da31a5139a924",
         "packages/react-centrifugo/skills/typed-events/SKILL.md": "1fc0d907b1708e075dbe5f99b7810edfbcdcc8ec3bc263df7ee1dd6b20ee1fce",
         "packages/react-centrifugo/src/context/CentrifugeProvider.tsx": "d0700be121262bd2d269fe093f3050fd2ba3b9b407b533dcffc0954de6636080",
@@ -154,12 +154,10 @@
         "packages/react-centrifugo/src/types/CentrifugeConfiguration.ts": "847322e76f554150332651a2f4a33a69a951511ac7ac27b552753a419a19b840",
         "packages/react-centrifugo/src/utils/createCentrifugoAdapter.ts": "3ac4117d33e246de940d26a2510390b9e60ffaadc38fc28a90b9feb3cf2934ef"
       },
-      "head": "f50dc731492decd3ab07fc07cc890c766c185c34",
-      "outcome": "updated",
-      "reason": "Type-checked the wrong patterns, the client registration and the TanStack Query examples; handled every channel state, ignored released subscriptions in the refusal notice, and moved it to a reference",
-      "evidence": [
-        "Changed: _artifacts/skill_tree.yaml, packages/react-centrifugo/skills/centrifuge-provider/SKILL.md, packages/react-centrifugo/skills/connection-state/SKILL.md, packages/react-centrifugo/skills/presence-and-history/SKILL.md, packages/react-centrifugo/skills/realtime-authentication/SKILL.md, packages/react-centrifugo/skills/subscribe-to-channels/SKILL.md, packages/react-centrifugo/skills/subscribe-to-channels/references/subscription-events.md, packages/react-centrifugo/skills/typed-events/SKILL.md at f50dc731492decd3ab07fc07cc890c766c185c34"
-      ]
+      "head": "68386927c1d515b7b3d980d097dcd1c683f0929d",
+      "outcome": "no-change",
+      "reason": "The skill tree did not change; only example imports and fence markers",
+      "evidence": ["_artifacts unchanged"]
     },
     "source:CONTRIBUTING.md": {
       "fingerprint": "5798a1d8521974b3caebbeb4c5f8b5b07b20d8f4f6c59ae905c126f1df3bccb0",
@@ -172,6 +170,46 @@
       "evidence": [
         "Changed: CONTRIBUTING.md at 1c414bc801cf6d9344bf9887ab3249195b377322"
       ]
+    },
+    "source:packages/react-centrifugo/README.md": {
+      "fingerprint": "a4235a4de97f7534ef0d1f00d62650f23a4dd59dc49d831778de01388c6cfe77",
+      "snapshot": {
+        "packages/react-centrifugo/README.md": "0e3a9963156ccc87a8a1354883d086a0a71bd9976626b9db17066884e6944a66"
+      },
+      "head": "68386927c1d515b7b3d980d097dcd1c683f0929d",
+      "outcome": "no-change",
+      "reason": "Marked an unclosed provider fragment no-check for verify-snippets",
+      "evidence": ["git diff packages/react-centrifugo/README.md"]
+    },
+    "source:scripts/snippets.ambient.d.ts": {
+      "fingerprint": "02e1e853a5698a023e5b19c9558bc12ec3c0dfab185a505252db0b009dcae7e7",
+      "snapshot": {
+        "scripts/snippets.ambient.d.ts": "a5bdc35d42aa53647044cb086a6b559bd1c05acae8e5deb24aaa62c7f5629572"
+      },
+      "head": "68386927c1d515b7b3d980d097dcd1c683f0929d",
+      "outcome": "no-change",
+      "reason": "Build tooling: the snippet verifier and the application declarations it compiles against",
+      "evidence": ["pnpm verify:snippets runs in pnpm check after lint:skills"]
+    },
+    "source:scripts/snippets.modules.d.ts": {
+      "fingerprint": "3e0e2e6ffb91a45c319e60ff479bd26cb217fdc89ac0c727bbaab28f77fa0216",
+      "snapshot": {
+        "scripts/snippets.modules.d.ts": "b058ea65645400348f1243bfaf1ade0fb4dd137185faa56098b26f937f8d1ed7"
+      },
+      "head": "68386927c1d515b7b3d980d097dcd1c683f0929d",
+      "outcome": "no-change",
+      "reason": "Build tooling: the snippet verifier and the application declarations it compiles against",
+      "evidence": ["pnpm verify:snippets runs in pnpm check after lint:skills"]
+    },
+    "source:scripts/verify-snippets.mjs": {
+      "fingerprint": "f660edb9de8bd2b0a67c1aeda2c9a1f3e4dcfc8be9d3be9b5fb6c1eaa119103b",
+      "snapshot": {
+        "scripts/verify-snippets.mjs": "a881ce91c72b4c6b32f2869e36693cd22e85d5c92b9c1634b0ebb76d6336f4eb"
+      },
+      "head": "68386927c1d515b7b3d980d097dcd1c683f0929d",
+      "outcome": "no-change",
+      "reason": "Build tooling: the snippet verifier and the application declarations it compiles against",
+      "evidence": ["pnpm verify:snippets runs in pnpm check after lint:skills"]
     }
   }
 }
