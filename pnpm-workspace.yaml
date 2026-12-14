@@ -12,6 +12,6 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - "@priemskiyyy/simulcast@0.4.0"
   - "@priemskiyyy/simulcast-centrifugo@0.4.0"
-  - "@priemskiyyy/simulcast-codegen@0.4.0"
+  - "@priemskiyyy/simulcast-codegen@0.4.1"
   - "@priemskiyyy/simulcast-devtools@0.4.0"
   - "@priemskiyyy/simulcast-react@0.4.0"

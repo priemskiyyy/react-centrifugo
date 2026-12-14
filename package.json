@@ -31,7 +31,7 @@
   "devDependencies": {
     "@eslint/js": "9.39.4",
     "@playwright/test": "1.63.0",
-    "@priemskiyyy/simulcast-codegen": "0.4.0",
+    "@priemskiyyy/simulcast-codegen": "0.4.1",
     "@priemskiyyy/simulcast-devtools": "0.4.0",
     "@priemskiyyy/simulcast-react": "0.4.0",
     "@tanstack/intent": "0.5.7",
