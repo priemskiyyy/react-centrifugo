@@ -10,6 +10,9 @@ on:
       - ".github/actions/setup/**"
       - ".github/workflows/docs.test.yml"
       - "docs/**"
+      - "packages/**"
+      - "scripts/verify-snippets.mjs"
+      - "scripts/snippets.*.d.ts"
 
 permissions:
   contents: read
@@ -24,6 +27,13 @@ jobs:
 
       - name: Setup workspace
         uses: ./.github/actions/setup
+
+      # The examples are typechecked against the declarations the package ships.
+      - name: Build packages
+        run: pnpm build
+
+      - name: Typecheck every documented example
+        run: pnpm verify:snippets
 
       # VitePress fails the build on dead internal links, so this doubles as a
       # link check for every page.
