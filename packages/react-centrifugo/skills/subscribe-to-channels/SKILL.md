@@ -314,7 +314,10 @@ Centrifuge allows one subscription per channel per client, so `newSubscription` 
 
 Wrong:
 
-```tsx no-check
+```tsx
+import { useEffect } from "react";
+import { useChannelStatus } from "react-centrifugo";
+
 const { state } = useChannelStatus(channel);
 
 useEffect(() => {
@@ -352,7 +355,9 @@ The effect acts a render after the change, fires again on every mount while the 
 
 Wrong:
 
-```tsx no-check
+```tsx
+import { useChannel } from "react-centrifugo";
+
 if (isOpen) {
   useChannel(`typing:${roomId}`, onTyping);
 }
@@ -386,7 +391,9 @@ A conditional call breaks the rules of hooks. With `enabled: false` the consumer
 
 Wrong:
 
-```tsx no-check
+```tsx
+import { useChannelStatus } from "react-centrifugo";
+
 const { state } = useChannelStatus(channel);
 ```
 
@@ -411,7 +418,9 @@ A component that only reads status sees `detached` forever. Add `useChannel` or 
 
 Wrong:
 
-```tsx no-check
+```tsx expect-error=TS2339
+import { useChannel } from "react-centrifugo";
+
 useChannel("orders:updates", (_data, publication) => {
   onUpdate(publication.offset);
 });
@@ -433,13 +442,15 @@ export const OrderOffset = ({ onUpdate }: OrderOffsetProps) => {
 };
 ```
 
-`publication.offset`, `publication.tags` and `publication.channel` were the 0.2 shape. In 0.3 they live under `publication.native`. Source: CHANGELOG.md.
+`publication.offset`, `publication.tags` and `publication.channel` were the 0.2 shape. In 0.3 they live under `publication.native`, and TypeScript rejects the old fields with TS2339. Source: CHANGELOG.md.
 
 ### HIGH: Treating `error === null` as healthy
 
 Wrong:
 
-```tsx no-check
+```tsx
+import { useChannelStatus } from "react-centrifugo";
+
 const { error } = useChannelStatus(channel);
 const isHealthy = error === null;
 ```

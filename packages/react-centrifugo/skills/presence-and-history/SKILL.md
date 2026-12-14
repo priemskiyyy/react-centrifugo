@@ -270,7 +270,10 @@ export const RoomHistory = ({ room }: RoomHistoryProps) => {
 
 Wrong:
 
-```tsx no-check
+```tsx
+import { useEffect } from "react";
+import { useChannelStatus } from "react-centrifugo";
+
 const { state, recovered } = useChannelStatus(room);
 
 useEffect(() => {
@@ -319,7 +322,9 @@ The effect acts a render after the change, runs again on every mount while `reco
 
 Wrong:
 
-```tsx no-check
+```tsx
+import { useEffect } from "react";
+
 useEffect(() => {
   const timer = setInterval(() => {
     client?.presence(room).then(showPresence, reportError);
@@ -389,7 +394,9 @@ export const presenceStatsQuery = (
 
 Wrong:
 
-```tsx no-check
+```tsx
+import { useQuery } from "@tanstack/react-query";
+
 const { data } = useQuery({
   queryKey: ["history", room],
   queryFn: () => client.history(room, { limit: 50, reverse: true }),
@@ -426,7 +433,9 @@ A mount-only load misses every gap after a reconnect whose recovery failed. Relo
 
 Wrong:
 
-```tsx no-check
+```tsx
+import { useChannelStatus } from "react-centrifugo";
+
 useChannelStatus(room, ({ state, recovered }) => {
   if (state === "subscribed" && !recovered) {
     reportError(new Error(`Messages lost in ${room}`));
@@ -449,7 +458,7 @@ export const needsHistoryReload = ({ state, recovered }: ChannelStatus) =>
 
 Wrong:
 
-```tsx no-check
+```tsx
 const subscription = client.newSubscription(room);
 const result = await subscription.presence();
 ```

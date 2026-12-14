@@ -394,7 +394,7 @@ A token alone works until it expires. Then the SDK emits a `configuration` error
 
 Wrong:
 
-```ts no-check
+```ts
 if (response.status === 401) {
   throw new Error("401");
 }

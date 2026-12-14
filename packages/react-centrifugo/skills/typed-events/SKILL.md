@@ -273,14 +273,19 @@ Without `decode` the default decoder uses the provider's event name, which Centr
 
 Wrong:
 
-```ts no-check
-decode: (data) => {
-  if (!("name" in data)) {
-    return null;
-  }
+```ts expect-error=TS2339
+import { createChannelEventHooks } from "react-centrifugo";
+import type { Events } from "src/realtime/events";
 
-  return { eventType: data.name, payload: data.body };
-},
+export const { useChannelEvent } = createChannelEventHooks<Events>({
+  decode: (data) => {
+    if (!("name" in data)) {
+      return null;
+    }
+
+    return { eventType: data.name, payload: data.body };
+  },
+});
 ```
 
 Correct:
@@ -308,13 +313,15 @@ export const { useChannelEvent } = createChannelEventHooks<Events>({
 });
 ```
 
-A decoder written against 0.2 treats the publication `{ data, native }` as the envelope, so its fields are never found. The decoder receives the publication; destructure `data`. Source: CHANGELOG.md.
+A decoder written against 0.2 treats the publication `{ data, native }` as the envelope, so its fields are never found, and TypeScript reports TS2339 for `data.body`. The decoder receives the publication; destructure `data`. Source: CHANGELOG.md.
 
 ### HIGH: Switching on a type field and casting in `useChannel`
 
 Wrong:
 
-```tsx no-check
+```tsx
+import { useChannel } from "react-centrifugo";
+
 useChannel("rooms:demo", (data) => {
   if ((data as Envelope).name === "message.created") {
     onMessage((data as Envelope).body as Message);
@@ -343,7 +350,9 @@ The cast repeats the map by hand, loses the channel check and trusts the payload
 
 Wrong:
 
-```tsx no-check
+```tsx
+import { useChannel } from "react-centrifugo";
+
 useChannel<Message>("rooms:demo", onMessage);
 ```
 

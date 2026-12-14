@@ -133,7 +133,7 @@ export const RegionalRealtime = ({
 
 Register the client type once, in a file the TypeScript program includes.
 
-```ts no-check
+```ts
 // src/realtime/register.ts
 import type { CentrifugeRealtimeClient } from "react-centrifugo";
 
@@ -232,7 +232,10 @@ export const RealtimeInspector = () => (
 
 Wrong:
 
-```tsx no-check
+```tsx
+import { Centrifuge } from "centrifuge";
+import { useEffect } from "react";
+
 useEffect(() => {
   const client = new Centrifuge(
     "wss://realtime.example.com/connection/websocket",

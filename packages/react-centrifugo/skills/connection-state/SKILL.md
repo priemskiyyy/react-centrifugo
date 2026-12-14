@@ -259,7 +259,9 @@ The listener attaches after the session started and events are not replayed, so 
 
 Wrong:
 
-```tsx no-check
+```tsx
+import { useClientEvent } from "react-centrifugo";
+
 useClientEvent("disconnected", () => {
   client?.connect();
 });
