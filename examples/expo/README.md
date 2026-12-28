@@ -21,6 +21,11 @@ screen.
 - On a physical phone, use your computer's reachable LAN address rather than
   `localhost`. Android emulators usually reach the host at `10.0.2.2`. Remote
   deployments should use `wss://`.
+- On an iPhone, Centrifugo refuses the connection until you allow its origin.
+  React Native on iOS sends the address of the server itself as the `Origin`, so
+  add it to `client.allowed_origins` in Centrifugo's configuration, for example
+  `http://192.168.1.20:8000`. Without it the app stays at "Connecting". Android
+  needs nothing. Seen with Centrifugo 6.9.5 on an iPhone 12 Pro.
 - Change the room to replace its subscriptions and reset the dashboard.
 - Disconnect and reconnect to exercise session ownership. Backgrounding the app
   releases its session; returning restores your choice.
