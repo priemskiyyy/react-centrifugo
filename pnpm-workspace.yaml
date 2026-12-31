@@ -15,3 +15,10 @@ minimumReleaseAgeExclude:
   - "@priemskiyyy/simulcast-codegen@0.4.1"
   - "@priemskiyyy/simulcast-devtools@0.4.0"
   - "@priemskiyyy/simulcast-react@0.4.0"
+
+# Known holes in what the examples and the tools bring along.
+overrides:
+  "@effect/cli>toml": ^5.0.1
+  "@expo/cli>zod": ^4.6.7
+  css-select>domutils: ^4.1.2
+  vitepress>vite: 6.4.6
